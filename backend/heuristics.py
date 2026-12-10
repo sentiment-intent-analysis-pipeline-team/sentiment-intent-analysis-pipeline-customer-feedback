@@ -210,6 +210,13 @@ POLAR_EXTRA = [
 # Detectors
 # ---------------------------------------------------------------------------
 
+# "Oh lovely, another charge I never agreed to": an exclaimed compliment
+# followed by something happening again or without consent.
+_SARCASTIC_OPENER = re.compile(
+    r"^\s*(?:oh|wow|yay)\s*,?\s*(?:how\s+)?(?:lovely|great|fantastic|brilliant|wonderful|perfect|amazing|joy)\b"
+    r".*\b(?:another|again|never)\b")
+
+
 def detect_sarcasm_cue(text):
     """Positive-sounding word + a real (non-negated) bad event.
 
@@ -235,7 +242,16 @@ def detect_sarcasm_cue(text):
                 and not has_any(after_contrast, ['wow', 'thank*'])):
             return False
 
+    if _SARCASTIC_OPENER.search(t):
+        return True
     return has_any(t, POSITIVE_CUES) and has_unnegated(t, BAD_EVENT_TERMS)
+
+
+_PENDING_FIX = re.compile(
+    r"\b(?:needs?(?: to be)?|has to be|have to be|should be|must be|waiting (?:to be|for it to be)|"
+    r"get (?:it|this|that)|want (?:it|this|that))\s+(?:\w+\s+)?(?:fixed|resolved|solved|sorted)\b"
+    r"|\b(?:fix|resolve|solve) (?:it|this)\b|\bunresolved\b|\bunfixed\b"
+)
 
 
 def detect_resolution_cue(text):
@@ -247,9 +263,12 @@ def detect_resolution_cue(text):
     negated_bad = only_negated(t, BAD_EVENT_TERMS)
     has_positive = has_any(t, POSITIVE_CUES)
     has_relief = has_any(t, RELIEF_CUES)
-    has_resolution = has_any(t, RESOLUTION_CUES)
+    # A fix only counts if it actually happened: "still not resolved" and
+    # "this needs to be fixed" are complaints, not resolutions.
+    pending = bool(_PENDING_FIX.search(t))
+    has_resolution = has_unnegated(t, RESOLUTION_CUES) and not pending
 
-    completed_resolution = has_any(t, [
+    completed_resolution = not pending and has_unnegated(t, [
         'resolved', 'solved', 'fixed', 'sorted out'
     ])
     core = completed_resolution or ((has_positive or (has_relief and negated_bad)) and (has_resolution or negated_bad))
@@ -299,6 +318,36 @@ def detect_damage_cue(text):
     """'the box arrived crushed and the item inside was scratched'. Negation
     aware: 'arrived without any scratches' and 'nothing was damaged' do not count."""
     return has_unnegated(_prep(text), DAMAGE_TERMS)
+
+
+# Product-feedback words the tweet-trained sentiment model often misses.
+OPINION_NEGATIVE = [
+    'flimsy', 'uncomfortable', 'slow', 'trash', 'garbage', 're:\\bmid\\b(?!-)', 'ghosted',
+    'missing', 'dies', 'useless', 'faulty', 'awful', 'horrible', 'terrible', 'worst', 'broke',
+    'broken', 'laggy', 'lagging', 'buggy', 'rubbish', 'disappoint*', 'poor', 'bad', 'rude',
+    'overpriced', "won't open", 'wont open', 'will not open', 'disgusting', 'scam*', 'tinny',
+    'noisy', 'annoying', 'confusing', 'hate*', 'unusable', 'defective', 'ignored',
+]
+OPINION_POSITIVE = [
+    'great', 'excellent', 'amazing', 'awesome', 'fantastic', 'wonderful', 'brilliant', 'superb',
+    'delicious', 'love*', 'lovely', 'perfect*', 'comfortable', 'friendly', 'helpful', 'quick',
+    'fast', 'smooth*', 'best', 'happy', 'impressed', 'good', 'nice', 'beautiful', 'gorgeous',
+    'stylish', 'spotless', 'stunning',
+]
+
+
+def lexicon_polarity(text):
+    """'negative' or 'positive' when the opinion words point one way only,
+    otherwise None. A negated positive word counts as negative ('not helpful');
+    a negated negative word counts for neither side ('not bad')."""
+    t = _prep(text)
+    negative = has_unnegated(t, OPINION_NEGATIVE) or only_negated(t, OPINION_POSITIVE)
+    positive = has_unnegated(t, OPINION_POSITIVE)
+    if negative and not positive:
+        return 'negative'
+    if positive and not negative and not has_any(t, OPINION_NEGATIVE):
+        return 'positive'
+    return None
 
 
 def has_polar_words(text):

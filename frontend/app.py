@@ -21,39 +21,57 @@ with st.form("feedback_form"):
  
 if submitted and text_input.strip():
     result = analyze_feedback(text_input)
-    result["needs_review"] = result["intent_confidence"] < 0.3
     save_feedback_result(result)
- 
+
+    SOURCE_NOTE = {
+        "model": "calibrated model confidence",
+        "rule": "label set by a rule; % is the model's own support for it",
+        "clause_analysis": "derived from the separate parts of the message",
+        "insufficient_input": "not enough readable text",
+    }
+
     col1, col2, col3, col4 = st.columns(4)
- 
+
     col1.metric(
         "Sentiment",
         result["sentiment"],
         f"{result['sentiment_confidence']:.0%} confidence"
     )
- 
+    col1.caption(SOURCE_NOTE[result["sentiment_confidence_source"]])
+
     col2.metric(
         "Intent",
-        result["intent"],
-        f"{result['intent_confidence']:.0%} confidence"
-    )
- 
-    col3.metric(
-        "Type",
         result["feedback_type"],
         f"{result['feedback_type_confidence']:.0%} confidence"
     )
- 
+    col2.caption(SOURCE_NOTE[result["feedback_type_confidence_source"]])
+
+    col3.metric(
+        "Topic",
+        result["intent"],
+        f"{result['intent_confidence']:.0%} confidence"
+    )
+
     col4.metric(
         "Needs Review",
         "Yes" if result["needs_review"] else "No"
     )
- 
+
+    if len(result["aspects"]) > 1:
+        st.write("What each part of the message says")
+        st.dataframe(pd.DataFrame([{
+            "Part": a["text"],
+            "Aspect": a["aspect"],
+            "Sentiment": a["sentiment"],
+            "Intent": a["feedback_type"],
+        } for a in result["aspects"]]), hide_index=True, use_container_width=True)
+
     if result["needs_review"]:
-        st.warning("Low confidence prediction — flagged for human review.")
+        st.warning("Flagged for human review: " + ", ".join(
+            r.replace("_", " ") for r in result["review_reasons"]))
     else:
         st.success("Analysis complete.")
- 
+
  
 st.divider()
 st.subheader("Feedback History")

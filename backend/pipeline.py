@@ -18,14 +18,18 @@ try:
     from heuristics import (
         detect_sarcasm_cue, detect_resolution_cue, detect_negated_positive,
         detect_wrong_item_cue, detect_malfunction_cue, detect_negative_event_cue,
-        detect_damage_cue, has_unnegated_negative_context, resolve_labels,
+        detect_damage_cue, has_unnegated_negative_context, resolve_labels, has_polar_words, lexicon_polarity,
     )
+    from textprep import clean_for_sentiment, light_clean, input_quality
+    from aspects import analyse_clauses, combine, is_request, is_question, is_problem_question
 except ImportError:  # imported as a package, e.g. backend.pipeline
     from .heuristics import (
         detect_sarcasm_cue, detect_resolution_cue, detect_negated_positive,
         detect_wrong_item_cue, detect_malfunction_cue, detect_negative_event_cue,
-        detect_damage_cue, has_unnegated_negative_context, resolve_labels,
+        detect_damage_cue, has_unnegated_negative_context, resolve_labels, has_polar_words, lexicon_polarity,
     )
+    from .textprep import clean_for_sentiment, light_clean, input_quality
+    from .aspects import analyse_clauses, combine, is_request, is_question, is_problem_question
 # Informal-language normalizer (emojis, slang, typos, ok/k/kk, stretched words).
 # Optional: if normalize.py is missing the pipeline behaves exactly as before.
 try:
@@ -39,6 +43,10 @@ except ImportError:
 nlp = spacy.load('en_core_web_sm', disable=['parser', 'ner'])
 stop_words = set(stopwords.words('english'))
 
+with open(os.path.join(MODELS_DIR, 'model_card.json'), 'r', encoding='utf-8') as f:
+    MODEL_CARD = json.load(f)
+MODEL_VERSION = MODEL_CARD.get('model_version', 'unknown')
+
 sentiment_model = joblib.load(os.path.join(MODELS_DIR, 'sentiment_model.pkl'))
 sentiment_vectorizer = joblib.load(os.path.join(MODELS_DIR, 'sentiment_vectorizer.pkl'))
 
@@ -46,15 +54,18 @@ SENTIMENT_LABELS = ['negative', 'neutral', 'positive']
 
 intent_model = joblib.load(os.path.join(MODELS_DIR, 'intent_model.pkl'))
 intent_vectorizer = joblib.load(os.path.join(MODELS_DIR, 'intent_vectorizer.pkl'))
+TOPIC_PREPROCESSING = MODEL_CARD['topic']['preprocessing']
 
-with open(os.path.join(MODELS_DIR, 'intent_label_map.json'), 'r') as f:
-    INTENT_LABEL_MAP = {int(k): v for k, v in json.load(f).items()}
-
-# Feedback-type model (complaint / praise / suggestion / query).
-# Trained directly on string labels (no label-map JSON, unlike intent), so
-# type_model.predict() returns the label string itself.
+# Feedback-type model (complaint / praise / suggestion / query): this is the
+# user-facing "intent". The 106+ class model above is the detailed topic.
 type_model = joblib.load(os.path.join(MODELS_DIR, 'type_model.pkl'))
 type_vectorizer = joblib.load(os.path.join(MODELS_DIR, 'type_vectorizer.pkl'))
+
+SENTIMENT_THRESHOLD = MODEL_CARD['sentiment']['review_threshold']
+TYPE_THRESHOLD = MODEL_CARD['type']['review_threshold']
+MAX_ASPECTS = 12
+
+_ACKNOWLEDGEMENT = re.compile(r"(?:k+|ok(?:k|ie|ay)?|noted|alright)[\s.!?,]*")
 
 
 def clean_text(text):
@@ -69,34 +80,96 @@ def clean_text(text):
     return ' '.join(tokens)
 
 
-def light_clean(text):
-    """Lighter cleaning for the feedback-type model. Deliberately keeps
-    stopwords (how, can, would, should...) and question marks, since those
-    are exactly what distinguish a query or suggestion from a complaint or
-    praise. No stopword removal, no lemmatization.
+def _probabilities(model, vectorizer, prepared):
+    proba = model.predict_proba(vectorizer.transform([prepared]))[0]
+    return {str(c): float(p) for c, p in zip(model.classes_, proba)}
 
-    IMPORTANT: this must stay identical to light_clean in the training
-    notebook (cell 43). Punctuation is replaced with a SPACE, not deleted -
-    otherwise 'two-factor' is trained as 'two factor' but served as
-    'twofactor', a word the model has never seen."""
-    text = str(text).lower().replace("\u2019", "'").replace("\u2018", "'")
-    text = re.sub(r'http\S+|www\S+', '', text)
-    text = re.sub(r'@\w+', '', text)
-    text = re.sub(r"[^a-z\s'?]", ' ', text)
-    text = re.sub(r'\s+', ' ', text).strip()
-    return text
+
+def _apply_lexicon(text, final):
+    """Where the opinion words point clearly one way and no stronger rule has
+    spoken, let them settle the polarity; questions and requests are left alone."""
+    flags = final['flags']
+    if (flags['resolution'] or flags['sarcasm'] or final['mixed_feedback']
+            or final['hypothetical_query'] or is_request(text)
+            or (is_question(text) and not is_problem_question(text))):
+        return
+    polarity = lexicon_polarity(text)
+    if not polarity or polarity == final['sentiment']:
+        return
+    final['sentiment'] = polarity
+    final['feedback_type'] = 'complaint' if polarity == 'negative' else 'praise'
+
+
+def _score(text):
+    """Both user-facing models plus the single-message rule layer, for one piece
+    of (already normalized) text. Used for whole messages and for clauses."""
+    sentiment_p = _probabilities(sentiment_model, sentiment_vectorizer, clean_for_sentiment(text))
+    type_p = _probabilities(type_model, type_vectorizer, light_clean(text))
+    model_sentiment = max(sentiment_p, key=sentiment_p.get)
+    model_type = max(type_p, key=type_p.get)
+    final = resolve_labels(text, model_sentiment, sentiment_p[model_sentiment],
+                           model_type, type_p[model_type])
+    _apply_lexicon(text, final)
+    return {
+        "sentiment": final['sentiment'],
+        "feedback_type": final['feedback_type'],
+        # Confidence is always the calibrated probability the model gives to the
+        # label actually reported, never a fixed number set by a rule.
+        "sentiment_confidence": sentiment_p.get(final['sentiment'], 0.0),
+        "feedback_type_confidence": type_p.get(final['feedback_type'], 0.0),
+        "model_sentiment": model_sentiment,
+        "model_type": model_type,
+        "sentiment_probabilities": sentiment_p,
+        "type_probabilities": type_p,
+        "rules": final,
+    }
+
+
+def _apply_structure(text, whole, observations):
+    """Rules based on the shape of the message. Returns (sentiment, type, reason)
+    or None when the whole-message result should stand."""
+    sentiment, ftype = whole["sentiment"], whole["feedback_type"]
+    flags = whole["rules"]["flags"]
+    if _ACKNOWLEDGEMENT.fullmatch(text.strip().lower()):
+        return "neutral", ftype, "acknowledgement"
+    if flags["resolution"] or flags["sarcasm"]:
+        return None
+    # A message made only of requests ("it would be great if...") is a
+    # suggestion, even though it may contain a positive word.
+    if all(is_request(o["text"]) for o in observations) and lexicon_polarity(text) != "negative":
+        return "neutral", "suggestion", "request"
+    if len(observations) == 1 and is_problem_question(text) and not is_request(text):
+        return "negative", "complaint", "problem_question"
+    negative_facts = any(flags[k] for k in (
+        "negated_positive", "wrong_item", "malfunction", "negative_event", "damage"))
+    opinions = [o for o in observations if o["feedback_type"] in ("praise", "complaint")
+                and o["sentiment"] != "neutral"]
+    requests = [o for o in observations if o["feedback_type"] == "suggestion"]
+    polarity = {o["sentiment"] for o in opinions}
+
+    # One clear opinion plus a request: the opinion is the main message and the
+    # request is preserved among the observations.
+    if len(observations) > 1 and requests and len(polarity) == 1:
+        only = polarity.pop()
+        return only, "praise" if only == "positive" else "complaint", "opinion_with_request"
+    if opinions or negative_facts or has_polar_words(text):
+        return None
+    if all(is_question(o["text"]) and not is_problem_question(o["text"]) and not is_request(o["text"])
+           for o in observations):
+        return "neutral", "query", "question"
+    return None
 
 
 def analyze_feedback(text, normalize=True):
     """
     Takes raw feedback text, returns sentiment + intent + feedback_type +
-    confidence scores.
+    confidence scores, plus clause-level observations.
 
-    Flow: the three TF-IDF models make their raw predictions, then
-    heuristics.resolve_labels() applies the rule layer on top of the
-    sentiment and feedback-type predictions (negation, sarcasm, relief,
-    wrong-item, malfunction, damage, neutral-by-structure for plain
-    questions and suggestions).
+    "feedback_type" is the user-facing intent (complaint, praise, suggestion,
+    query, mixed). "intent" is the detailed topic label.
+
+    Flow: calibrated sentiment and feedback-type models -> single-message rules
+    (heuristics.py) -> clause analysis and combination rules (aspects.py).
     """
     # Normalize informal language first. The ORIGINAL text is what we return/store as
     # original_text; models and rules see the normalized version.
@@ -105,40 +178,66 @@ def analyze_feedback(text, normalize=True):
         normalized = normalize_text(original_text)
         text = normalized if normalized.strip() else original_text
     cleaned = clean_text(text)
+    quality = input_quality(text)
 
-    # Raw sentiment prediction
-    sent_vec = sentiment_vectorizer.transform([cleaned])
-    sentiment_pred = sentiment_model.predict(sent_vec)[0]
-    sentiment_proba = sentiment_model.predict_proba(sent_vec)[0]
-    sentiment_confidence = float(max(sentiment_proba))
-    sentiment_label_raw = SENTIMENT_LABELS[sentiment_pred]
+    whole = _score(text)
+    flags = whole["rules"]["flags"]
+    observations = analyse_clauses(text, _score)[:MAX_ASPECTS]
 
-    # Intent prediction with confidence
-    intent_vec = intent_vectorizer.transform([cleaned])
-    intent_pred = intent_model.predict(intent_vec)[0]
-    intent_proba = intent_model.predict_proba(intent_vec)[0]
-    intent_confidence = float(max(intent_proba))
+    sentiment, ftype = whole["sentiment"], whole["feedback_type"]
+    reason = None
+    combined = None
+    if not (flags["resolution"] or flags["sarcasm"]):
+        combined = combine(text, observations)
+    if combined:
+        sentiment, ftype, reason = combined["sentiment"], combined["feedback_type"], combined["reason"]
+    else:
+        structured = _apply_structure(text, whole, observations)
+        if structured:
+            sentiment, ftype, reason = structured
 
-    # Raw feedback-type prediction (complaint / praise / suggestion / query)
-    type_vec = type_vectorizer.transform([light_clean(text)])
-    type_pred = type_model.predict(type_vec)[0]
-    type_proba = type_model.predict_proba(type_vec)[0]
-    type_confidence = float(max(type_proba))
+    sentiment_p, type_p = whole["sentiment_probabilities"], whole["type_probabilities"]
+    if combined:
+        # Derived from the clause-level model probabilities, not a model output
+        # for the whole message, and labelled as such.
+        sentiment_conf = combined["sentiment_confidence"]
+        type_conf = combined["feedback_type_confidence"]
+        sentiment_source = type_source = "clause_analysis"
+    else:
+        sentiment_conf = sentiment_p.get(sentiment, 0.0)
+        type_conf = type_p.get(ftype, 0.0)
+        sentiment_source = "model" if sentiment == whole["model_sentiment"] else "rule"
+        type_source = "model" if ftype == whole["model_type"] else "rule"
 
-    # Rule layer on top of the raw predictions
-    final = resolve_labels(text, sentiment_label_raw, sentiment_confidence,
-                           type_pred, type_confidence)
-    flags = final['flags']
-    # Bare acknowledgements carry no opinion: keep them neutral.
-    if re.fullmatch(r"(?:k+|ok(?:k|ie)?)[\s.!?,]*", text.strip().lower()):
-        final['sentiment'] = 'neutral'
-        final['sentiment_confidence'] = max(final['sentiment_confidence'], 0.6)
+    if quality:
+        sentiment, sentiment_conf, type_conf = "neutral", 0.0, 0.0
+        sentiment_source = type_source = "insufficient_input"
+        observations = []
+
+    # Topic prediction
+    topic_text = cleaned if TOPIC_PREPROCESSING == "spacy_lemma" else light_clean(text)
+    topic_p = _probabilities(intent_model, intent_vectorizer, topic_text)
+    topic = max(topic_p, key=topic_p.get)
+    topic_conf = topic_p[topic] if not quality else 0.0
+
+    review_reasons = []
+    if quality:
+        review_reasons.append(quality)
+    else:
+        if sentiment_source == "rule":
+            review_reasons.append("sentiment_set_by_rule")
+        elif sentiment_conf < SENTIMENT_THRESHOLD:
+            review_reasons.append("low_sentiment_confidence")
+        if type_source == "rule":
+            review_reasons.append("feedback_type_set_by_rule")
+        elif type_conf < TYPE_THRESHOLD:
+            review_reasons.append("low_feedback_type_confidence")
 
     return {
         "original_text": original_text,
         "normalized_text": text,
         "cleaned_text": cleaned,
-        "sentiment": final['sentiment'],
+        "sentiment": sentiment,
         "sarcasm_detected": flags['sarcasm'],
         "resolution_detected": flags['resolution'],
         "negated_positive_detected": flags['negated_positive'],
@@ -146,12 +245,24 @@ def analyze_feedback(text, normalize=True):
         "malfunction_detected": flags['malfunction'],
         "negative_event_detected": flags['negative_event'],
         "damage_detected": flags['damage'],
-        "structural_neutral_correction": final['structural_neutral'],
-        "hypothetical_query": final['hypothetical_query'],
-        "type_correction": final['type_fix'],
-        "sentiment_confidence": round(final['sentiment_confidence'], 3),
-        "intent": INTENT_LABEL_MAP.get(intent_pred, "unknown"),
-        "intent_confidence": round(intent_confidence, 3),
-        "feedback_type": final['feedback_type'],
-        "feedback_type_confidence": round(final['feedback_type_confidence'], 3)
+        "structural_neutral_correction": whole["rules"]['structural_neutral'],
+        "hypothetical_query": whole["rules"]['hypothetical_query'],
+        "type_correction": whole["rules"]['type_fix'],
+        "sentiment_confidence": round(sentiment_conf, 3),
+        "intent": topic,
+        "intent_confidence": round(topic_conf, 3),
+        "feedback_type": ftype,
+        "feedback_type_confidence": round(type_conf, 3),
+        # --- additions in model version 2 (all optional for existing consumers)
+        "aspects": observations,
+        "sentiment_confidence_source": sentiment_source,
+        "feedback_type_confidence_source": type_source,
+        "analysis_rule": reason,
+        "sentiment_probabilities": {k: round(v, 3) for k, v in sentiment_p.items()},
+        "feedback_type_probabilities": {k: round(v, 3) for k, v in type_p.items()},
+        # Review is decided by the two user-facing tasks; the detailed topic
+        # model no longer drives it.
+        "needs_review": bool(review_reasons),
+        "review_reasons": review_reasons,
+        "model_version": MODEL_VERSION,
     }

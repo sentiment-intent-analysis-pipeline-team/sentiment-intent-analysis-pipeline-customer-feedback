@@ -1,0 +1,1378 @@
+{
+  "challenge": {
+    "sentiment": {
+      "old": {
+        "n": 111,
+        "accuracy": 0.6757,
+        "macro_f1": 0.6644,
+        "weighted_f1": 0.6756,
+        "per_class": {
+          "negative": {
+            "precision": 0.6667,
+            "recall": 0.619,
+            "f1-score": 0.642,
+            "support": 42.0
+          },
+          "neutral": {
+            "precision": 0.75,
+            "recall": 0.7674,
+            "f1-score": 0.7586,
+            "support": 43.0
+          },
+          "positive": {
+            "precision": 0.5714,
+            "recall": 0.6154,
+            "f1-score": 0.5926,
+            "support": 26.0
+          }
+        },
+        "confusion": [
+          [
+            26,
+            7,
+            9
+          ],
+          [
+            7,
+            33,
+            3
+          ],
+          [
+            6,
+            4,
+            16
+          ]
+        ]
+      },
+      "new": {
+        "n": 111,
+        "accuracy": 0.8288,
+        "macro_f1": 0.8127,
+        "weighted_f1": 0.8294,
+        "per_class": {
+          "negative": {
+            "precision": 0.8462,
+            "recall": 0.7857,
+            "f1-score": 0.8148,
+            "support": 42.0
+          },
+          "neutral": {
+            "precision": 0.9091,
+            "recall": 0.9302,
+            "f1-score": 0.9195,
+            "support": 43.0
+          },
+          "positive": {
+            "precision": 0.6786,
+            "recall": 0.7308,
+            "f1-score": 0.7037,
+            "support": 26.0
+          }
+        },
+        "confusion": [
+          [
+            33,
+            2,
+            7
+          ],
+          [
+            1,
+            40,
+            2
+          ],
+          [
+            5,
+            2,
+            19
+          ]
+        ]
+      },
+      "mcnemar": {
+        "only_old_correct": 6,
+        "only_new_correct": 23,
+        "p_value": 0.00232
+      },
+      "by_category": {
+        "mixed": {
+          "n": 16,
+          "old": 8,
+          "new": 14
+        },
+        "mixed_dominant": {
+          "n": 5,
+          "old": 2,
+          "new": 3
+        },
+        "negation": {
+          "n": 14,
+          "old": 7,
+          "new": 10
+        },
+        "sarcasm": {
+          "n": 8,
+          "old": 4,
+          "new": 3
+        },
+        "context": {
+          "n": 8,
+          "old": 4,
+          "new": 5
+        },
+        "query": {
+          "n": 10,
+          "old": 10,
+          "new": 10
+        },
+        "suggestion": {
+          "n": 8,
+          "old": 7,
+          "new": 8
+        },
+        "praise": {
+          "n": 5,
+          "old": 4,
+          "new": 5
+        },
+        "complaint": {
+          "n": 5,
+          "old": 4,
+          "new": 4
+        },
+        "query_complaint": {
+          "n": 4,
+          "old": 3,
+          "new": 4
+        },
+        "suggestion_mix": {
+          "n": 4,
+          "old": 3,
+          "new": 3
+        },
+        "genz": {
+          "n": 10,
+          "old": 9,
+          "new": 10
+        },
+        "ecommerce": {
+          "n": 10,
+          "old": 7,
+          "new": 10
+        },
+        "neutral_fact": {
+          "n": 4,
+          "old": 3,
+          "new": 3
+        }
+      },
+      "review_flag": {
+        "flagged": 45,
+        "accuracy_flagged": 0.644,
+        "accuracy_not_flagged": 0.955
+      }
+    },
+    "intent": {
+      "old": {
+        "n": 107,
+        "accuracy": 0.6262,
+        "macro_f1": 0.6244,
+        "weighted_f1": 0.6174,
+        "per_class": {
+          "complaint": {
+            "precision": 0.6585,
+            "recall": 0.6429,
+            "f1-score": 0.6506,
+            "support": 42.0
+          },
+          "mixed": {
+            "precision": 0.8571,
+            "recall": 0.375,
+            "f1-score": 0.5217,
+            "support": 16.0
+          },
+          "praise": {
+            "precision": 0.5185,
+            "recall": 0.5385,
+            "f1-score": 0.5283,
+            "support": 26.0
+          },
+          "query": {
+            "precision": 0.6842,
+            "recall": 1.0,
+            "f1-score": 0.8125,
+            "support": 13.0
+          },
+          "suggestion": {
+            "precision": 0.5385,
+            "recall": 0.7,
+            "f1-score": 0.6087,
+            "support": 10.0
+          }
+        },
+        "confusion": [
+          [
+            27,
+            1,
+            9,
+            2,
+            3
+          ],
+          [
+            6,
+            6,
+            4,
+            0,
+            0
+          ],
+          [
+            7,
+            0,
+            14,
+            2,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            13,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            2,
+            7
+          ]
+        ]
+      },
+      "new": {
+        "n": 107,
+        "accuracy": 0.8505,
+        "macro_f1": 0.8872,
+        "weighted_f1": 0.851,
+        "per_class": {
+          "complaint": {
+            "precision": 0.85,
+            "recall": 0.8095,
+            "f1-score": 0.8293,
+            "support": 42.0
+          },
+          "mixed": {
+            "precision": 0.9333,
+            "recall": 0.875,
+            "f1-score": 0.9032,
+            "support": 16.0
+          },
+          "praise": {
+            "precision": 0.7143,
+            "recall": 0.7692,
+            "f1-score": 0.7407,
+            "support": 26.0
+          },
+          "query": {
+            "precision": 0.9286,
+            "recall": 1.0,
+            "f1-score": 0.963,
+            "support": 13.0
+          },
+          "suggestion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 10.0
+          }
+        },
+        "confusion": [
+          [
+            34,
+            1,
+            7,
+            0,
+            0
+          ],
+          [
+            1,
+            14,
+            1,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            20,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            13,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            10
+          ]
+        ]
+      },
+      "mcnemar": {
+        "only_old_correct": 4,
+        "only_new_correct": 28,
+        "p_value": 1.93e-05
+      },
+      "by_category": {
+        "mixed": {
+          "n": 16,
+          "old": 6,
+          "new": 14
+        },
+        "mixed_dominant": {
+          "n": 5,
+          "old": 2,
+          "new": 3
+        },
+        "negation": {
+          "n": 14,
+          "old": 7,
+          "new": 12
+        },
+        "sarcasm": {
+          "n": 8,
+          "old": 3,
+          "new": 3
+        },
+        "context": {
+          "n": 8,
+          "old": 4,
+          "new": 5
+        },
+        "query": {
+          "n": 10,
+          "old": 10,
+          "new": 10
+        },
+        "suggestion": {
+          "n": 8,
+          "old": 5,
+          "new": 8
+        },
+        "praise": {
+          "n": 5,
+          "old": 5,
+          "new": 5
+        },
+        "complaint": {
+          "n": 5,
+          "old": 5,
+          "new": 4
+        },
+        "query_complaint": {
+          "n": 4,
+          "old": 2,
+          "new": 4
+        },
+        "suggestion_mix": {
+          "n": 4,
+          "old": 1,
+          "new": 3
+        },
+        "genz": {
+          "n": 10,
+          "old": 8,
+          "new": 10
+        },
+        "ecommerce": {
+          "n": 10,
+          "old": 9,
+          "new": 10
+        }
+      },
+      "review_flag": {
+        "flagged": 43,
+        "accuracy_flagged": 0.698,
+        "accuracy_not_flagged": 0.953
+      }
+    },
+    "speed_ms": {
+      "old": 15.47,
+      "new": 53.06
+    },
+    "memory_mb": {
+      "old": 328.5,
+      "new": 345.5
+    },
+    "errors": [
+      {
+        "id": "m06",
+        "category": "mixed",
+        "text": "Great prices, terrible customer support.",
+        "expected": "neutral/mixed",
+        "predicted": "negative/complaint"
+      },
+      {
+        "id": "m07",
+        "category": "mixed",
+        "text": "The room was spotless but the wifi never worked during our stay.",
+        "expected": "neutral/mixed",
+        "predicted": "positive/praise"
+      },
+      {
+        "id": "d01",
+        "category": "mixed_dominant",
+        "text": "Absolutely love this blender, it makes perfect smoothies every morning and cleans easily. The box was slightly dented but who cares.",
+        "expected": "positive/praise",
+        "predicted": "negative/complaint"
+      },
+      {
+        "id": "d03",
+        "category": "mixed_dominant",
+        "text": "One tiny scratch on the lid, otherwise it is hands down the best purchase I have made all year!",
+        "expected": "positive/praise",
+        "predicted": "negative/complaint"
+      },
+      {
+        "id": "n04",
+        "category": "negation",
+        "text": "This is not what I would call good service.",
+        "expected": "negative/complaint",
+        "predicted": "positive/praise"
+      },
+      {
+        "id": "n07",
+        "category": "negation",
+        "text": "The parcel never showed up.",
+        "expected": "negative/complaint",
+        "predicted": "neutral/complaint"
+      },
+      {
+        "id": "n11",
+        "category": "negation",
+        "text": "Not bad at all, actually really pleased with it.",
+        "expected": "positive/praise",
+        "predicted": "negative/complaint"
+      },
+      {
+        "id": "n13",
+        "category": "negation",
+        "text": "I didn't have a single issue with delivery or setup.",
+        "expected": "positive/praise",
+        "predicted": "neutral/praise"
+      },
+      {
+        "id": "s01",
+        "category": "sarcasm",
+        "text": "Oh fantastic, my subscription renewed twice and now I'm paying double. Love that.",
+        "expected": "negative/complaint",
+        "predicted": "positive/praise"
+      },
+      {
+        "id": "s02",
+        "category": "sarcasm",
+        "text": "Brilliant, the app logged me out again right before the payment went through.",
+        "expected": "negative/complaint",
+        "predicted": "positive/praise"
+      },
+      {
+        "id": "s03",
+        "category": "sarcasm",
+        "text": "Wow, only three weeks to deliver a phone case. Incredible speed.",
+        "expected": "negative/complaint",
+        "predicted": "neutral/mixed"
+      },
+      {
+        "id": "s04",
+        "category": "sarcasm",
+        "text": "Thanks so much for sending me an empty box, exactly what I ordered.",
+        "expected": "negative/complaint",
+        "predicted": "positive/praise"
+      },
+      {
+        "id": "s07",
+        "category": "sarcasm",
+        "text": "Perfect, the charger stopped working the day after the warranty ended.",
+        "expected": "negative/complaint",
+        "predicted": "positive/praise"
+      },
+      {
+        "id": "c05",
+        "category": "context",
+        "text": "The ad promised a full day of battery. I get two hours.",
+        "expected": "negative/complaint",
+        "predicted": "positive/praise"
+      },
+      {
+        "id": "c06",
+        "category": "context",
+        "text": "Compared to the junk I had before, this vacuum is a dream.",
+        "expected": "positive/praise",
+        "predicted": "negative/complaint"
+      },
+      {
+        "id": "c08",
+        "category": "context",
+        "text": "My kids have not put it down since it arrived.",
+        "expected": "positive/praise",
+        "predicted": "negative/complaint"
+      },
+      {
+        "id": "x04",
+        "category": "complaint",
+        "text": "The video keeps buffering even on fast internet.",
+        "expected": "negative/complaint",
+        "predicted": "positive/praise"
+      },
+      {
+        "id": "sc04",
+        "category": "suggestion_mix",
+        "text": "Really enjoying the service, maybe add family accounts sometime?",
+        "expected": "positive/praise",
+        "predicted": "neutral/query"
+      },
+      {
+        "id": "t01",
+        "category": "neutral_fact",
+        "text": "I ordered the kettle on Tuesday.",
+        "expected": "neutral/-",
+        "predicted": "positive/praise"
+      }
+    ]
+  },
+  "genz": {
+    "sentiment": {
+      "old": {
+        "n": 94,
+        "accuracy": 0.9574,
+        "macro_f1": 0.9511,
+        "weighted_f1": 0.9575,
+        "per_class": {
+          "negative": {
+            "precision": 1.0,
+            "recall": 0.9487,
+            "f1-score": 0.9737,
+            "support": 39.0
+          },
+          "neutral": {
+            "precision": 0.9091,
+            "recall": 0.9091,
+            "f1-score": 0.9091,
+            "support": 22.0
+          },
+          "positive": {
+            "precision": 0.9429,
+            "recall": 1.0,
+            "f1-score": 0.9706,
+            "support": 33.0
+          }
+        }
+      },
+      "new": {
+        "n": 94,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "negative": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 39.0
+          },
+          "neutral": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 22.0
+          },
+          "positive": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 33.0
+          }
+        }
+      },
+      "mcnemar": {
+        "only_old_correct": 0,
+        "only_new_correct": 4,
+        "p_value": 0.125
+      },
+      "by_category": {
+        "control_standard": {
+          "n": 12,
+          "old": 10,
+          "new": 12
+        },
+        "emoji": {
+          "n": 14,
+          "old": 13,
+          "new": 14
+        },
+        "emoji_only": {
+          "n": 8,
+          "old": 8,
+          "new": 8
+        },
+        "ok_variants": {
+          "n": 7,
+          "old": 6,
+          "new": 7
+        },
+        "typos": {
+          "n": 12,
+          "old": 12,
+          "new": 12
+        },
+        "elongation": {
+          "n": 6,
+          "old": 6,
+          "new": 6
+        },
+        "slang_positive": {
+          "n": 10,
+          "old": 10,
+          "new": 10
+        },
+        "slang_negative": {
+          "n": 10,
+          "old": 10,
+          "new": 10
+        },
+        "abbreviations": {
+          "n": 11,
+          "old": 11,
+          "new": 11
+        },
+        "mixed": {
+          "n": 4,
+          "old": 4,
+          "new": 4
+        }
+      }
+    },
+    "intent": {
+      "old": {
+        "n": 87,
+        "accuracy": 0.9655,
+        "macro_f1": 0.9451,
+        "weighted_f1": 0.9668,
+        "per_class": {
+          "complaint": {
+            "precision": 1.0,
+            "recall": 0.9487,
+            "f1-score": 0.9737,
+            "support": 39.0
+          },
+          "praise": {
+            "precision": 1.0,
+            "recall": 0.9697,
+            "f1-score": 0.9846,
+            "support": 33.0
+          },
+          "query": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8889,
+            "support": 8.0
+          },
+          "suggestion": {
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1-score": 0.9333,
+            "support": 7.0
+          }
+        }
+      },
+      "new": {
+        "n": 87,
+        "accuracy": 0.9885,
+        "macro_f1": 0.9667,
+        "weighted_f1": 0.9885,
+        "per_class": {
+          "complaint": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 39.0
+          },
+          "praise": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 33.0
+          },
+          "query": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1-score": 0.9333,
+            "support": 8.0
+          },
+          "suggestion": {
+            "precision": 0.875,
+            "recall": 1.0,
+            "f1-score": 0.9333,
+            "support": 7.0
+          }
+        }
+      },
+      "mcnemar": {
+        "only_old_correct": 1,
+        "only_new_correct": 3,
+        "p_value": 0.625
+      },
+      "by_category": {
+        "control_standard": {
+          "n": 12,
+          "old": 12,
+          "new": 12
+        },
+        "emoji": {
+          "n": 14,
+          "old": 14,
+          "new": 14
+        },
+        "emoji_only": {
+          "n": 8,
+          "old": 8,
+          "new": 8
+        },
+        "typos": {
+          "n": 12,
+          "old": 12,
+          "new": 12
+        },
+        "elongation": {
+          "n": 6,
+          "old": 6,
+          "new": 6
+        },
+        "slang_positive": {
+          "n": 10,
+          "old": 9,
+          "new": 10
+        },
+        "slang_negative": {
+          "n": 10,
+          "old": 8,
+          "new": 10
+        },
+        "abbreviations": {
+          "n": 11,
+          "old": 11,
+          "new": 10
+        },
+        "mixed": {
+          "n": 4,
+          "old": 4,
+          "new": 4
+        }
+      }
+    },
+    "speed_ms": {
+      "old": 11.77,
+      "new": 40.93
+    },
+    "memory_mb": {
+      "old": 327.6,
+      "new": 346.1
+    }
+  },
+  "blind30": {
+    "sentiment": {
+      "old": {
+        "n": 30,
+        "accuracy": 0.9,
+        "macro_f1": 0.8958,
+        "weighted_f1": 0.8997,
+        "per_class": {
+          "negative": {
+            "precision": 1.0,
+            "recall": 0.8,
+            "f1-score": 0.8889,
+            "support": 10.0
+          },
+          "neutral": {
+            "precision": 0.8,
+            "recall": 0.8889,
+            "f1-score": 0.8421,
+            "support": 9.0
+          },
+          "positive": {
+            "precision": 0.9167,
+            "recall": 1.0,
+            "f1-score": 0.9565,
+            "support": 11.0
+          }
+        }
+      },
+      "new": {
+        "n": 30,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "negative": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 10.0
+          },
+          "neutral": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 9.0
+          },
+          "positive": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 11.0
+          }
+        }
+      },
+      "mcnemar": {
+        "only_old_correct": 0,
+        "only_new_correct": 3,
+        "p_value": 0.25
+      },
+      "by_category": {
+        "elongation": {
+          "n": 4,
+          "old": 3,
+          "new": 4
+        },
+        "slang_positive": {
+          "n": 3,
+          "old": 3,
+          "new": 3
+        },
+        "slang_negative": {
+          "n": 4,
+          "old": 3,
+          "new": 4
+        },
+        "abbreviations": {
+          "n": 5,
+          "old": 5,
+          "new": 5
+        },
+        "emoji": {
+          "n": 2,
+          "old": 2,
+          "new": 2
+        },
+        "typos": {
+          "n": 3,
+          "old": 3,
+          "new": 3
+        },
+        "control_standard": {
+          "n": 6,
+          "old": 5,
+          "new": 6
+        },
+        "mixed": {
+          "n": 3,
+          "old": 3,
+          "new": 3
+        }
+      }
+    },
+    "intent": {
+      "old": {
+        "n": 30,
+        "accuracy": 0.9667,
+        "macro_f1": 0.9591,
+        "weighted_f1": 0.9676,
+        "per_class": {
+          "complaint": {
+            "precision": 1.0,
+            "recall": 0.9,
+            "f1-score": 0.9474,
+            "support": 10.0
+          },
+          "praise": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 11.0
+          },
+          "query": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8889,
+            "support": 4.0
+          },
+          "suggestion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 5.0
+          }
+        }
+      },
+      "new": {
+        "n": 30,
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "per_class": {
+          "complaint": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 10.0
+          },
+          "praise": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 11.0
+          },
+          "query": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "suggestion": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 5.0
+          }
+        }
+      },
+      "mcnemar": {
+        "only_old_correct": 0,
+        "only_new_correct": 1,
+        "p_value": 1.0
+      },
+      "by_category": {
+        "elongation": {
+          "n": 4,
+          "old": 4,
+          "new": 4
+        },
+        "slang_positive": {
+          "n": 3,
+          "old": 3,
+          "new": 3
+        },
+        "slang_negative": {
+          "n": 4,
+          "old": 3,
+          "new": 4
+        },
+        "abbreviations": {
+          "n": 5,
+          "old": 5,
+          "new": 5
+        },
+        "emoji": {
+          "n": 2,
+          "old": 2,
+          "new": 2
+        },
+        "typos": {
+          "n": 3,
+          "old": 3,
+          "new": 3
+        },
+        "control_standard": {
+          "n": 6,
+          "old": 6,
+          "new": 6
+        },
+        "mixed": {
+          "n": 3,
+          "old": 3,
+          "new": 3
+        }
+      }
+    },
+    "speed_ms": {
+      "old": 10.41,
+      "new": 47.03
+    },
+    "memory_mb": {
+      "old": 327.9,
+      "new": 345.8
+    }
+  },
+  "sentiment_model_heldout": {
+    "old": {
+      "n": 9069,
+      "accuracy": 0.6284,
+      "macro_f1": 0.6079,
+      "weighted_f1": 0.6317,
+      "per_class": {
+        "negative": {
+          "precision": 0.4497,
+          "recall": 0.596,
+          "f1-score": 0.5126,
+          "support": 1416.0
+        },
+        "neutral": {
+          "precision": 0.6588,
+          "recall": 0.6048,
+          "f1-score": 0.6306,
+          "support": 4099.0
+        },
+        "positive": {
+          "precision": 0.6929,
+          "recall": 0.6685,
+          "f1-score": 0.6805,
+          "support": 3554.0
+        }
+      },
+      "calibration": {
+        "ece": 0.0364,
+        "brier": 0.4811,
+        "mean_confidence": 0.6612,
+        "bins": [
+          {
+            "confidence": 0.3777,
+            "accuracy": 0.2918,
+            "n": 257
+          },
+          {
+            "confidence": 0.4579,
+            "accuracy": 0.4688,
+            "n": 1476
+          },
+          {
+            "confidence": 0.5503,
+            "accuracy": 0.526,
+            "n": 2017
+          },
+          {
+            "confidence": 0.6479,
+            "accuracy": 0.6044,
+            "n": 1724
+          },
+          {
+            "confidence": 0.7486,
+            "accuracy": 0.7032,
+            "n": 1489
+          },
+          {
+            "confidence": 0.8482,
+            "accuracy": 0.7997,
+            "n": 1153
+          },
+          {
+            "confidence": 0.9486,
+            "accuracy": 0.9024,
+            "n": 953
+          }
+        ]
+      },
+      "confusion": [
+        [
+          844,
+          391,
+          181
+        ],
+        [
+          748,
+          2479,
+          872
+        ],
+        [
+          285,
+          893,
+          2376
+        ]
+      ]
+    },
+    "new": {
+      "n": 9069,
+      "accuracy": 0.667,
+      "macro_f1": 0.618,
+      "weighted_f1": 0.6598,
+      "per_class": {
+        "negative": {
+          "precision": 0.6098,
+          "recall": 0.3708,
+          "f1-score": 0.4611,
+          "support": 1416.0
+        },
+        "neutral": {
+          "precision": 0.6374,
+          "recall": 0.769,
+          "f1-score": 0.697,
+          "support": 4099.0
+        },
+        "positive": {
+          "precision": 0.7269,
+          "recall": 0.6674,
+          "f1-score": 0.6959,
+          "support": 3554.0
+        }
+      },
+      "calibration": {
+        "ece": 0.0172,
+        "brier": 0.4372,
+        "mean_confidence": 0.6704,
+        "bins": [
+          {
+            "confidence": 0.3798,
+            "accuracy": 0.3455,
+            "n": 110
+          },
+          {
+            "confidence": 0.464,
+            "accuracy": 0.4443,
+            "n": 979
+          },
+          {
+            "confidence": 0.5487,
+            "accuracy": 0.533,
+            "n": 2103
+          },
+          {
+            "confidence": 0.6486,
+            "accuracy": 0.633,
+            "n": 2068
+          },
+          {
+            "confidence": 0.749,
+            "accuracy": 0.7462,
+            "n": 1852
+          },
+          {
+            "confidence": 0.8461,
+            "accuracy": 0.8819,
+            "n": 1448
+          },
+          {
+            "confidence": 0.9359,
+            "accuracy": 0.9568,
+            "n": 509
+          }
+        ]
+      },
+      "confusion": [
+        [
+          525,
+          695,
+          196
+        ],
+        [
+          252,
+          3152,
+          695
+        ],
+        [
+          84,
+          1098,
+          2372
+        ]
+      ]
+    },
+    "mcnemar": {
+      "only_old_correct": 959,
+      "only_new_correct": 1309,
+      "p_value": 2.09e-13
+    }
+  },
+  "topic_model_heldout": {
+    "old": {
+      "n": 6517,
+      "accuracy": 0.9437,
+      "macro_f1": 0.8757,
+      "weighted_f1": 0.944,
+      "calibration": {
+        "ece": 0.1637,
+        "brier": 0.133,
+        "mean_confidence": 0.78,
+        "bins": [
+          {
+            "confidence": 0.0701,
+            "accuracy": 0.3333,
+            "n": 39
+          },
+          {
+            "confidence": 0.1573,
+            "accuracy": 0.5714,
+            "n": 140
+          },
+          {
+            "confidence": 0.2519,
+            "accuracy": 0.6807,
+            "n": 166
+          },
+          {
+            "confidence": 0.3501,
+            "accuracy": 0.6858,
+            "n": 261
+          },
+          {
+            "confidence": 0.4497,
+            "accuracy": 0.7794,
+            "n": 281
+          },
+          {
+            "confidence": 0.5517,
+            "accuracy": 0.9273,
+            "n": 344
+          },
+          {
+            "confidence": 0.652,
+            "accuracy": 0.9404,
+            "n": 470
+          },
+          {
+            "confidence": 0.7552,
+            "accuracy": 0.9802,
+            "n": 757
+          },
+          {
+            "confidence": 0.8554,
+            "accuracy": 0.9925,
+            "n": 1333
+          },
+          {
+            "confidence": 0.9504,
+            "accuracy": 0.9978,
+            "n": 2726
+          }
+        ]
+      }
+    },
+    "new": {
+      "n": 6517,
+      "accuracy": 0.9636,
+      "macro_f1": 0.9122,
+      "weighted_f1": 0.9637,
+      "calibration": {
+        "ece": 0.0036,
+        "brier": 0.0557,
+        "mean_confidence": 0.9619,
+        "bins": [
+          {
+            "confidence": 0.09,
+            "accuracy": 1.0,
+            "n": 1
+          },
+          {
+            "confidence": 0.1741,
+            "accuracy": 0.3333,
+            "n": 9
+          },
+          {
+            "confidence": 0.2605,
+            "accuracy": 0.2727,
+            "n": 33
+          },
+          {
+            "confidence": 0.3565,
+            "accuracy": 0.4865,
+            "n": 37
+          },
+          {
+            "confidence": 0.4543,
+            "accuracy": 0.5806,
+            "n": 62
+          },
+          {
+            "confidence": 0.5536,
+            "accuracy": 0.5694,
+            "n": 72
+          },
+          {
+            "confidence": 0.6513,
+            "accuracy": 0.6495,
+            "n": 97
+          },
+          {
+            "confidence": 0.7544,
+            "accuracy": 0.7063,
+            "n": 126
+          },
+          {
+            "confidence": 0.8564,
+            "accuracy": 0.8603,
+            "n": 179
+          },
+          {
+            "confidence": 0.9941,
+            "accuracy": 0.9941,
+            "n": 5901
+          }
+        ]
+      }
+    },
+    "mcnemar": {
+      "only_old_correct": 60,
+      "only_new_correct": 190,
+      "p_value": 6.44e-17
+    },
+    "note": "The original model was trained with a random split that did not group duplicates, so it may have seen near-copies of some of these rows."
+  },
+  "topic_ecommerce_heldout": {
+    "n": 37,
+    "accuracy": 0.8108,
+    "macro_f1": 0.85,
+    "weighted_f1": 0.864,
+    "per_class": {
+      "cart_or_checkout_issue": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6667,
+        "support": 4.0
+      },
+      "damaged_item_received": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1-score": 0.8571,
+        "support": 4.0
+      },
+      "discount_or_coupon_issue": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1-score": 0.8571,
+        "support": 4.0
+      },
+      "order_not_received": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1-score": 0.8889,
+        "support": 4.0
+      },
+      "product_information_request": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1-score": 0.8571,
+        "support": 4.0
+      },
+      "product_quality_issue": {
+        "precision": 1.0,
+        "recall": 0.8571,
+        "f1-score": 0.9231,
+        "support": 7.0
+      },
+      "product_search_or_availability": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 6.0
+      },
+      "return_item": {
+        "precision": 0.75,
+        "recall": 0.75,
+        "f1-score": 0.75,
+        "support": 4.0
+      }
+    },
+    "synthetic_share": 0.27
+  },
+  "challenge_set_sha256": "80a94de4200ce0e52f8f50c3318cdacc60f89dca5cd00792cb2b74dbddf819f5"
+}

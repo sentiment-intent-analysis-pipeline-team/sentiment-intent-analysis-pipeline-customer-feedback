@@ -1,0 +1,29 @@
+id,category,text,sentiment,feedback_type
+v01,mixed,"The laptop is fast but the keyboard feels flimsy.",neutral,mixed
+v02,mixed,"Friendly staff, but the queue was horrible.",neutral,mixed
+v03,mixed,"The phone is brilliant. The charger it came with is faulty.",neutral,mixed
+v04,mixed,"I really like the app, however the payment screen keeps failing.",neutral,mixed
+v05,mixed,"Delivery was late but the cake tasted wonderful.",neutral,mixed
+v06,mixed,"Good sound quality but the ear pads are uncomfortable.",neutral,mixed
+v07,mixed,"The service was slow, although the meal was delicious.",neutral,mixed
+v08,mixed_dominant,"It is the most amazing gift ever, my mum cried with joy! The ribbon was a little crooked.",positive,praise
+v09,mixed_dominant,"The box looked okay I guess, but the item is completely broken, useless and I want my money back.",negative,complaint
+v10,negation,"The tracking page does not work.",negative,complaint
+v11,negation,"This still hasn't been fixed.",negative,complaint
+v12,negation,"I have no complaints, it works really well.",positive,praise
+v13,negation,"The staff were not helpful.",negative,complaint
+v14,sarcasm,"Oh lovely, another charge I never agreed to.",negative,complaint
+v15,sarcasm,"Fantastic, it broke after one day.",negative,complaint
+v16,context,"I thought it would be awful, but it is really good.",positive,praise
+v17,context,"My parcel was lost, but they sorted it out the same day, thank you.",positive,praise
+v18,query,"Do you have this in green?",neutral,query
+v19,query,"How do I update my phone number?",neutral,query
+v20,suggestion,"Could you add an option for gift messages?",neutral,suggestion
+v21,suggestion,"It would be great if you opened on Sundays.",neutral,suggestion
+v22,praise,"Lovely product, arrived quickly.",positive,praise
+v23,complaint,"My order is missing two items.",negative,complaint
+v24,query_complaint,"Why has my refund not arrived yet?",negative,complaint
+v25,suggestion_mix,"Great app! Please add a dark mode.",positive,praise
+v26,suggestion_mix,"The website keeps timing out. You should fix your servers.",negative,complaint
+v27,neutral_fact,"I bought this last week.",neutral,
+v28,aspect,"The screen is gorgeous, but the speakers are terrible. Could you add a headphone jack?",neutral,mixed

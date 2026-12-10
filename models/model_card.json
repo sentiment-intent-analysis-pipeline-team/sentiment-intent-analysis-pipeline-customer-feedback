@@ -1,0 +1,158 @@
+{
+  "sentiment": {
+    "algorithm": "wordchar_linearsvc",
+    "calibration": "sigmoid",
+    "classes": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "preprocessing": "normalize+clean_for_sentiment",
+    "candidates_validation": {
+      "word_logreg": {
+        "accuracy": 0.6541,
+        "macro_f1": 0.6327,
+        "train_seconds": 4.1
+      },
+      "wordchar_logreg": {
+        "accuracy": 0.6565,
+        "macro_f1": 0.6358,
+        "train_seconds": 17.7
+      },
+      "wordchar_linearsvc": {
+        "accuracy": 0.6637,
+        "macro_f1": 0.6377,
+        "train_seconds": 13.2
+      },
+      "wordchar_complementnb": {
+        "accuracy": 0.6201,
+        "macro_f1": 0.601,
+        "train_seconds": 10.9
+      }
+    },
+    "calibration_validation_logloss": {
+      "none": null,
+      "sigmoid": 0.7259,
+      "isotonic": 0.7351,
+      "temperature": 0.7523
+    },
+    "review_threshold": 0.59,
+    "review_threshold_coverage": 0.669,
+    "examples": {
+      "tweet_train": 29196,
+      "authored_feedback": 579,
+      "calibration": 3645,
+      "validation": 3651,
+      "test": 9069,
+      "test_rows_removed_as_leaked": 54
+    }
+  },
+  "model_version": "2.0",
+  "trained_on": "2026-12-10",
+  "scikit_learn": "1.9.0",
+  "seed": 42,
+  "type": {
+    "algorithm": "wordchar_linearsvc",
+    "calibration": "temperature",
+    "classes": [
+      "complaint",
+      "praise",
+      "query",
+      "suggestion"
+    ],
+    "preprocessing": "normalize+light_clean",
+    "candidates_cv": {
+      "word_logreg_original_recipe": {
+        "accuracy": 0.7966,
+        "macro_f1": 0.8132
+      },
+      "wordchar_logreg": {
+        "accuracy": 0.8179,
+        "macro_f1": 0.8327
+      },
+      "wordchar_linearsvc": {
+        "accuracy": 0.8293,
+        "macro_f1": 0.8437
+      },
+      "wordchar_complementnb": {
+        "accuracy": 0.8051,
+        "macro_f1": 0.815
+      }
+    },
+    "calibration_cv_logloss": {
+      "sigmoid": 0.4727,
+      "temperature": 0.4577
+    },
+    "calibrated_cv": {
+      "accuracy": 0.8279,
+      "macro_f1": 0.8416
+    },
+    "review_threshold": 0.5,
+    "review_threshold_coverage": 0.939,
+    "examples": {
+      "train": 703,
+      "removed_too_close_to_challenge_set": 1,
+      "per_class": {
+        "complaint": 216,
+        "praise": 189,
+        "query": 148,
+        "suggestion": 150
+      }
+    }
+  },
+  "topic": {
+    "algorithm": "light_wordchar_logreg",
+    "calibration": "temperature",
+    "classes": 114,
+    "preprocessing": "light_clean",
+    "candidates_validation": {
+      "lemma_word_logreg": {
+        "accuracy": 0.9414,
+        "macro_f1": 0.8621,
+        "train_seconds": 41.4
+      },
+      "light_wordchar_logreg": {
+        "accuracy": 0.9684,
+        "macro_f1": 0.9087,
+        "train_seconds": 37.5
+      }
+    },
+    "calibration_validation_logloss": {
+      "none": 0.1792,
+      "temperature": 0.1176,
+      "fitted_temperature": 0.6358
+    },
+    "review_threshold": 0.2,
+    "review_threshold_coverage": 0.998,
+    "ecommerce_label_counts": {
+      "product_information_request": 17,
+      "cart_or_checkout_issue": 14,
+      "product_not_as_described": 9,
+      "missing_item_in_order": 12,
+      "exchange_item": 11,
+      "return_item": 17,
+      "discount_or_coupon_issue": 16,
+      "product_search_or_availability": 23,
+      "product_quality_issue": 26,
+      "wrong_item_received": 10,
+      "order_not_received": 16,
+      "damaged_item_received": 16
+    },
+    "ecommerce_labels_added": [
+      "cart_or_checkout_issue",
+      "damaged_item_received",
+      "discount_or_coupon_issue",
+      "order_not_received",
+      "product_information_request",
+      "product_quality_issue",
+      "product_search_or_availability",
+      "return_item"
+    ],
+    "examples": {
+      "train": 23726,
+      "calibration": 3004,
+      "validation": 2916,
+      "test": 6517
+    }
+  }
+}

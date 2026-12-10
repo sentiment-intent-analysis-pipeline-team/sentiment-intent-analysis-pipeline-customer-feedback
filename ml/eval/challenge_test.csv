@@ -1,0 +1,112 @@
+id,category,text,sentiment,feedback_type
+m01,mixed,"The camera takes stunning photos, but the battery dies before lunch.",neutral,mixed
+m02,mixed,"Staff were lovely and welcoming, yet the food arrived stone cold.",neutral,mixed
+m03,mixed,"I love the design of this chair, however one leg was cracked when I opened the box.",neutral,mixed
+m04,mixed,"Setup was a breeze but the speaker sounds tinny and weak.",neutral,mixed
+m05,mixed,"Delivery was super quick. Sadly the shirt shrank after one wash.",neutral,mixed
+m06,mixed,"Great prices, terrible customer support.",neutral,mixed
+m07,mixed,"The room was spotless but the wifi never worked during our stay.",neutral,mixed
+m08,mixed,"Awful packaging, although the headphones themselves are superb.",neutral,mixed
+m09,mixed,"The app looks beautiful but it freezes every time I try to pay.",neutral,mixed
+m10,mixed,"My order was late, but the quality of the fabric is excellent.",neutral,mixed
+m11,mixed,"The product is excellent, but the delivery was terrible.",neutral,mixed
+m12,mixed,"Really helpful agent on the phone. The refund still has not arrived though.",neutral,mixed
+m13,mixed,"The shoes are comfortable and stylish but way overpriced for what you get.",neutral,mixed
+m14,mixed,"Checkout was smooth. Tracking was completely useless.",neutral,mixed
+m15,mixed,"I hated the long wait, but the haircut itself was fantastic.",neutral,mixed
+m16,mixed,"The delivery was terrible, but the product itself is fantastic. Could you improve the packaging?",neutral,mixed
+d01,mixed_dominant,"Absolutely love this blender, it makes perfect smoothies every morning and cleans easily. The box was slightly dented but who cares.",positive,praise
+d02,mixed_dominant,"The colour is nice I suppose, but it broke on day one, support ignored me and I want my money back.",negative,complaint
+d03,mixed_dominant,"One tiny scratch on the lid, otherwise it is hands down the best purchase I have made all year!",positive,praise
+d04,mixed_dominant,"The delivery guy was polite but the whole order was wrong, half the items were missing and nobody will refund me. Furious.",negative,complaint
+d05,mixed_dominant,"Took a day longer than expected, but honestly everything about it is amazing and I could not be happier.",positive,praise
+n01,negation,"The checkout is not working.",negative,complaint
+n02,negation,"My problem has still not been resolved.",negative,complaint
+n03,negation,"The bug has not been fixed in the latest update.",negative,complaint
+n04,negation,"This is not what I would call good service.",negative,complaint
+n05,negation,"I am not unhappy with it at all, it does the job nicely.",positive,praise
+n06,negation,"No complaints whatsoever, everything was great.",positive,praise
+n07,negation,"The parcel never showed up.",negative,complaint
+n08,negation,"I can't say I'm impressed with the build quality.",negative,complaint
+n09,negation,"It hasn't crashed once since I installed it, brilliant.",positive,praise
+n10,negation,"The refund was never processed and nobody has solved this.",negative,complaint
+n11,negation,"Not bad at all, actually really pleased with it.",positive,praise
+n12,negation,"The instructions are not clear and the parts don't fit.",negative,complaint
+n13,negation,"I didn't have a single issue with delivery or setup.",positive,praise
+n14,negation,"This fan isn't quiet and it isn't cheap either.",negative,complaint
+s01,sarcasm,"Oh fantastic, my subscription renewed twice and now I'm paying double. Love that.",negative,complaint
+s02,sarcasm,"Brilliant, the app logged me out again right before the payment went through.",negative,complaint
+s03,sarcasm,"Wow, only three weeks to deliver a phone case. Incredible speed.",negative,complaint
+s04,sarcasm,"Thanks so much for sending me an empty box, exactly what I ordered.",negative,complaint
+s05,sarcasm,"Great job breaking the search function with your update.",negative,complaint
+s06,sarcasm,"I just love waiting an hour on hold to be disconnected.",negative,complaint
+s07,sarcasm,"Perfect, the charger stopped working the day after the warranty ended.",negative,complaint
+s08,sarcasm,"Yeah because who doesn't want their pizza delivered upside down.",negative,complaint
+c01,context,"I expected it to be rubbish but it turned out to be wonderful.",positive,praise
+c02,context,"It used to be a great app. Since the redesign it is a mess.",negative,complaint
+c03,context,"My account was locked yesterday, but your team sorted it out within minutes. Thank you!",positive,praise
+c04,context,"I was ready to leave a bad review, but the replacement arrived next day and works flawlessly.",positive,praise
+c05,context,"The ad promised a full day of battery. I get two hours.",negative,complaint
+c06,context,"Compared to the junk I had before, this vacuum is a dream.",positive,praise
+c07,context,"I paid for express shipping and it took nine days.",negative,complaint
+c08,context,"My kids have not put it down since it arrived.",positive,praise
+q01,query,"Does this jacket come in a larger size?",neutral,query
+q02,query,"When will my order be dispatched?",neutral,query
+q03,query,"How can I update the card on my account?",neutral,query
+q04,query,"Is there a student discount?",neutral,query
+q05,query,"Can I return a gift without the receipt?",neutral,query
+q06,query,"Do you ship to Norway?",neutral,query
+q07,query,"what time does the store close on bank holidays",neutral,query
+q08,query,"If the item arrives broken, who pays for the return?",neutral,query
+q09,query,"Could someone explain the difference between the two plans?",neutral,query
+q10,query,"Where do I find my invoice?",neutral,query
+g01,suggestion,"It would help if the app remembered my last order.",neutral,suggestion
+g02,suggestion,"Please consider offering evening delivery slots.",neutral,suggestion
+g03,suggestion,"You should let people filter products by colour.",neutral,suggestion
+g04,suggestion,"Maybe add a dark theme in a future release.",neutral,suggestion
+g05,suggestion,"Could you improve the packaging?",neutral,suggestion
+g06,suggestion,"I'd recommend putting the size chart next to the price.",neutral,suggestion
+g07,suggestion,"An option to pay by bank transfer would be useful.",neutral,suggestion
+g08,suggestion,"Why not send a text when the driver is nearby?",neutral,suggestion
+p01,praise,"Superb build quality, very happy with it.",positive,praise
+p02,praise,"Your support team solved everything in five minutes.",positive,praise
+p03,praise,"Arrived early and exactly as pictured.",positive,praise
+p04,praise,"Five stars, will definitely order again.",positive,praise
+p05,praise,"The new interface is so much easier to use.",positive,praise
+x01,complaint,"I was billed for a plan I cancelled last month.",negative,complaint
+x02,complaint,"The zip broke the first time I used the bag.",negative,complaint
+x03,complaint,"Nobody has replied to my emails in over a week.",negative,complaint
+x04,complaint,"The video keeps buffering even on fast internet.",negative,complaint
+x05,complaint,"You sent me a size small when I ordered large.",negative,complaint
+qc01,query_complaint,"Why have I been charged twice for the same order?",negative,complaint
+qc02,query_complaint,"Where is my parcel? It was due last Monday and still nothing.",negative,complaint
+qc03,query_complaint,"How is it acceptable to cancel my booking without telling me?",negative,complaint
+qc04,query_complaint,"Can someone explain why the app crashes every time I log in?",negative,complaint
+sc01,suggestion_mix,"The app is slow to load, please optimise it.",negative,complaint
+sc02,suggestion_mix,"Love the product! It would be even better with a carry case.",positive,praise
+sc03,suggestion_mix,"The checkout is so confusing. You really need to simplify it, I nearly gave up.",negative,complaint
+sc04,suggestion_mix,"Really enjoying the service, maybe add family accounts sometime?",positive,praise
+z01,genz,"ngl this hoodie is fire 🔥 copped two",positive,praise
+z02,genz,"the app is mid fr, keeps lagging 💀",negative,complaint
+z03,genz,"bestie this serum ate, my skin is glowing ✨",positive,praise
+z04,genz,"not the delivery taking 2 weeks 😭 im so done",negative,complaint
+z05,genz,"lowkey obsessed with these sneakers no cap",positive,praise
+z06,genz,"this update is trash bro fix it",negative,complaint
+z07,genz,"yall got this in pink??",neutral,query
+z08,genz,"pls drop a dark mode 🙏",neutral,suggestion
+z09,genz,"the vibes were immaculate, 10/10 would go again",positive,praise
+z10,genz,"scammed fr, item never came and they ghosted me",negative,complaint
+e01,ecommerce,"The coupon code was rejected at checkout.",negative,complaint
+e02,ecommerce,"I received a completely different item from what I ordered.",negative,complaint
+e03,ecommerce,"Half my grocery order was missing.",negative,complaint
+e04,ecommerce,"The sofa fabric looks nothing like the photos online.",negative,complaint
+e05,ecommerce,"How do I exchange these jeans for another size?",neutral,query
+e06,ecommerce,"Is the blue kettle back in stock yet?",neutral,query
+e07,ecommerce,"The return process was quick and painless, refund landed in two days.",positive,praise
+e08,ecommerce,"Items were well wrapped and arrived in perfect condition.",positive,praise
+e09,ecommerce,"Add a wishlist so we can save things for later.",neutral,suggestion
+e10,ecommerce,"My cart empties itself every time I go to pay.",negative,complaint
+t01,neutral_fact,"I ordered the kettle on Tuesday.",neutral,
+t02,neutral_fact,"The package contains two cables and a manual.",neutral,
+t03,neutral_fact,"ok",neutral,
+t04,neutral_fact,"It is a phone case.",neutral,

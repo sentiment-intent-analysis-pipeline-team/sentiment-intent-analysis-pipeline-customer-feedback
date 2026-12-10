@@ -24,3 +24,6 @@ __pycache__/
 # OS files
 .DS_Store
 Thumbs.db
+# Local training logs
+ml/reports/*.log
+.pytest_cache/

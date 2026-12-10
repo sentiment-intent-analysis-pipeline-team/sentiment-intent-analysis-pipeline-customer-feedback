@@ -1,5 +1,5 @@
 
-"""Thin HTTP wrapper around the existing pipeline. ML code is NOT changed."""
+"""Thin HTTP wrapper around the pipeline. No ML logic lives here."""
 import hmac
 import os
 import sys
@@ -15,12 +15,14 @@ from pipeline import analyze_feedback  # noqa: E402
 
 API_KEY = os.environ.get("API_KEY", "")
 RENDER_MEMORY_LIMIT_MB = 512
+MAX_TEXT_LENGTH = 1000
+MAX_BATCH = 50
 
 app = FastAPI(title="Feedback analysis API")
 
 
 class AnalyzeIn(BaseModel):
-    text: str = Field(min_length=1, max_length=1000)
+    text: str = Field(min_length=1, max_length=MAX_TEXT_LENGTH)
 
 
 def verify_api_key(x_api_key: str | None):
@@ -64,6 +66,19 @@ def analyze(body: AnalyzeIn, x_api_key: str | None = Header(default=None)):
     if not text:
         raise HTTPException(status_code=422, detail="Text is empty")
 
-    result = analyze_feedback(text)
-    result["needs_review"] = result["intent_confidence"] < 0.3
-    return result
+    return analyze_feedback(text)
+
+
+class AnalyzeBatchIn(BaseModel):
+    texts: list[str] = Field(min_length=1, max_length=MAX_BATCH)
+
+
+@app.post("/analyze/batch")
+def analyze_batch(body: AnalyzeBatchIn, x_api_key: str | None = Header(default=None)):
+    """Several texts in one request (used for YouTube comment imports). Each
+    item is analysed exactly like /analyze; an empty item yields null."""
+    verify_api_key(x_api_key)
+
+    if any(len(t) > MAX_TEXT_LENGTH for t in body.texts):
+        raise HTTPException(status_code=422, detail="A text is longer than 1000 characters")
+    return {"results": [analyze_feedback(t.strip()) if t.strip() else None for t in body.texts]}

@@ -1,0 +1,7 @@
+-r requirements-api.txt
+pandas
+sqlalchemy
+streamlit
+pytest
+httpx
+matplotlib
