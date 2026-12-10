@@ -1,0 +1,7 @@
+{
+ "max_tokens": 64,
+ "temperature": 0.85,
+ "yes_threshold": 0.69,
+ "uncertain_threshold": 0.36,
+ "min_words": 3
+}

@@ -1,0 +1,53 @@
+# Sarcasm validation set: used to choose the model and its thresholds.
+# Authored separately from sarcasm_test.txt.
+# Format: sarcasm|sentiment|intent|category|text
+yes|negative|complaint|sarcastic_praise_words|Oh fantastic, the heater only blows cold air.
+yes|negative|complaint|sarcastic_praise_words|Really great how the site logs me out halfway through paying.
+yes|negative|complaint|sarcastic_praise_words|Thanks for the soggy pizza, exactly how I like it.
+yes|negative|complaint|sarcastic_praise_words|Impressive. Two weeks and not a single update on my ticket.
+yes|negative|complaint|sarcastic_praise_words|I just adore headphones that work in one ear.
+yes|negative|complaint|sarcastic_praise_words|Stellar service, the waiter forgot we existed.
+yes|negative|complaint|sarcastic_praise_words|How thoughtful of you to send the invoice but not the product.
+yes|negative|complaint|sarcastic_praise_words|Perfect, the one thing I ordered is the one thing missing.
+yes|negative|complaint|sarcastic_praise_words|Award-winning courier, left my parcel in the rain.
+yes|negative|complaint|sarcastic_praise_words|So glad I paid extra for next-day shipping that took nine days.
+yes|negative|complaint|indirect|I didn't know a kettle could take a whole afternoon to boil.
+yes|negative|complaint|indirect|Good thing I enjoy filling in the same form five times.
+yes|negative|complaint|exaggeration|The page loads so fast I managed to cook dinner meanwhile.
+yes|negative|complaint|emoji|App update deleted all my data 🥰
+yes|negative|complaint|emoji|Waiting on hold, living my best life 🙃
+yes|negative|complaint|slang|love that for me, my package is in another state lol
+yes|negative|complaint|multi_sentence|They promised a callback. That was in January. Very reassuring.
+yes|negative|suggestion|sarcastic_suggestion|Just an idea: maybe hire someone who can read an address.
+yes|positive|praise|sarcastic_positive_intent|Ugh, the food was so good I now have to come back every week.
+yes|positive|praise|sarcastic_positive_intent|How dare you make the checkout this easy, my wallet is crying.
+no|positive|praise|genuine_positive_exclaimed|Oh fantastic, the heater warms the room in minutes.
+no|positive|praise|genuine_positive_exclaimed|Thanks for the hot pizza, exactly how I like it.
+no|positive|praise|genuine_positive_exclaimed|Impressive. They solved my ticket the same afternoon.
+no|positive|praise|genuine_positive_exclaimed|I just adore these headphones, the bass is lovely.
+no|positive|praise|genuine_positive_exclaimed|Perfect, everything I ordered was in the box.
+no|positive|praise|genuine_positive_exclaimed|So glad I paid extra for next-day shipping, it was here by morning.
+no|positive|praise|genuine_positive_exclaimed|Amazing!! You people are the best.
+no|positive|praise|genuine_positive_negative_words|I have nothing bad to say about it.
+no|positive|praise|genuine_positive_negative_words|It's scary how good the picture quality is.
+no|positive|praise|genuine_positive_negative_words|The stain came out completely, I thought it was ruined.
+no|positive|praise|genuine_positive_slang|lowkey obsessed with this bag
+no|positive|praise|genuine_positive_emoji|Best coffee in town ☕❤️
+no|positive|praise|genuine_positive_plain|Nice fit and the delivery was on time.
+no|negative|complaint|genuine_negative|The heater only blows cold air.
+no|negative|complaint|genuine_negative|The site logs me out while I am paying.
+no|negative|complaint|genuine_negative|My pizza arrived soggy.
+no|negative|complaint|genuine_negative|There has been no update on my ticket for two weeks.
+no|negative|complaint|genuine_negative|One side of the headphones is dead, really annoying.
+no|negative|complaint|genuine_negative|The courier left my parcel in the rain and it is ruined.
+no|negative|complaint|genuine_negative|I paid for next-day shipping and it took nine days. Not acceptable.
+no|negative|complaint|genuine_negative_emoji|All my data is gone after the update 😢
+no|negative|complaint|polite_complaint|Thank you for your reply, however my problem is still not solved.
+no|negative|complaint|implied_question|Why does it take nine days to ship a phone case?
+no|neutral|mixed|mixed_not_sarcastic|The room was beautiful but the shower barely worked.
+no|neutral|mixed|mixed_not_sarcastic|Love the taste, hate the price.
+no|neutral|mixed|mixed_not_sarcastic|Quick reply from support. The problem is still there though.
+no|neutral|suggestion|literal_suggestion|Could you add an option to track the driver?
+no|neutral|suggestion|literal_suggestion|A larger size chart would be really helpful.
+no|neutral|query|literal_query|Is the warranty valid outside India?
+no|neutral|query|literal_query|When will the blue one be back in stock?

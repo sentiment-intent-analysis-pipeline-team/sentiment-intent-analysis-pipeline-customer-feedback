@@ -28,6 +28,7 @@ if submitted and text_input.strip():
         "rule": "label set by a rule; % is the model's own support for it",
         "clause_analysis": "derived from the separate parts of the message",
         "insufficient_input": "not enough readable text",
+        "sarcasm_model": "from the sarcasm reading",
     }
 
     col1, col2, col3, col4 = st.columns(4)
@@ -56,6 +57,10 @@ if submitted and text_input.strip():
         "Needs Review",
         "Yes" if result["needs_review"] else "No"
     )
+
+    probability = result.get("sarcasm_probability")
+    st.markdown("**Sarcasm:** " + {"yes": "Detected", "uncertain": "Uncertain", "no": "Not detected"}[result["sarcasm"]]
+                + ("" if probability is None else f" (model estimate {probability:.0%})"))
 
     if len(result["aspects"]) > 1:
         st.write("What each part of the message says")

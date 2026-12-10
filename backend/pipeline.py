@@ -22,6 +22,7 @@ try:
     )
     from textprep import clean_for_sentiment, light_clean, input_quality
     from aspects import analyse_clauses, combine, is_request, is_question, is_problem_question
+    import sarcasm
 except ImportError:  # imported as a package, e.g. backend.pipeline
     from .heuristics import (
         detect_sarcasm_cue, detect_resolution_cue, detect_negated_positive,
@@ -30,6 +31,7 @@ except ImportError:  # imported as a package, e.g. backend.pipeline
     )
     from .textprep import clean_for_sentiment, light_clean, input_quality
     from .aspects import analyse_clauses, combine, is_request, is_question, is_problem_question
+    from . import sarcasm
 # Informal-language normalizer (emojis, slang, typos, ok/k/kk, stretched words).
 # Optional: if normalize.py is missing the pipeline behaves exactly as before.
 try:
@@ -64,6 +66,8 @@ type_vectorizer = joblib.load(os.path.join(MODELS_DIR, 'type_vectorizer.pkl'))
 SENTIMENT_THRESHOLD = MODEL_CARD['sentiment']['review_threshold']
 TYPE_THRESHOLD = MODEL_CARD['type']['review_threshold']
 MAX_ASPECTS = 12
+# A sarcastic reading below this probability is still reported, but flagged.
+SARCASM_REVIEW_BELOW = 0.8
 
 _ACKNOWLEDGEMENT = re.compile(r"(?:k+|ok(?:k|ie|ay)?|noted|alright)[\s.!?,]*")
 
@@ -160,6 +164,21 @@ def _apply_structure(text, whole, observations):
     return None
 
 
+def _reinterpret(observations, direction):
+    """A sarcastic message means the opposite of what its words say, so the
+    parts that read the wrong way are turned round and marked as such."""
+    wrong, right, ftype = (("positive", "negative", "complaint") if direction == "criticism"
+                           else ("negative", "positive", "praise"))
+    out = []
+    for o in observations:
+        reads_wrong = o["sentiment"] == wrong or o["feedback_type"] == ("praise" if wrong == "positive" else "complaint")
+        if reads_wrong:
+            o = {**o, "sentiment": right, "sarcastic": True,
+                 "feedback_type": o["feedback_type"] if o["feedback_type"] == "suggestion" else ftype}
+        out.append(o)
+    return out
+
+
 def analyze_feedback(text, normalize=True):
     """
     Takes raw feedback text, returns sentiment + intent + feedback_type +
@@ -196,8 +215,32 @@ def analyze_feedback(text, normalize=True):
         if structured:
             sentiment, ftype, reason = structured
 
+    # Sarcasm is judged from the whole original message (emojis and punctuation
+    # included). A confident judgement replaces the literal reading.
+    literal_sentiment = whole["model_sentiment"]
+    signal = None if quality else sarcasm.predict(original_text, rule_cue=flags["sarcasm"])
+    if signal is None:  # model not installed, or nothing readable
+        sarcasm_label = "yes" if flags["sarcasm"] and not quality else "no"
+    else:
+        sarcasm_label = signal["label"]
+    # "It has not crashed since the update" is relief, not irony.
+    if flags["resolution"] and sarcasm_label == "yes":
+        sarcasm_label = "uncertain"
+    by_sarcasm = signal is not None and sarcasm_label == "yes"
+    if by_sarcasm:
+        if signal["direction"] == "compliment":
+            sentiment, ftype = "positive", "praise"
+        else:
+            sentiment = "negative"
+            ftype = "suggestion" if whole["model_type"] == "suggestion" or is_request(text) else "complaint"
+        reason, combined = "sarcasm", None
+        observations = _reinterpret(observations, signal["direction"])
+
     sentiment_p, type_p = whole["sentiment_probabilities"], whole["type_probabilities"]
-    if combined:
+    if by_sarcasm:
+        sentiment_conf = type_conf = signal["probability"]
+        sentiment_source = type_source = "sarcasm_model"
+    elif combined:
         # Derived from the clause-level model probabilities, not a model output
         # for the whole message, and labelled as such.
         sentiment_conf = combined["sentiment_confidence"]
@@ -213,6 +256,7 @@ def analyze_feedback(text, normalize=True):
         sentiment, sentiment_conf, type_conf = "neutral", 0.0, 0.0
         sentiment_source = type_source = "insufficient_input"
         observations = []
+        sarcasm_label = "no"
 
     # Topic prediction
     topic_text = cleaned if TOPIC_PREPROCESSING == "spacy_lemma" else light_clean(text)
@@ -223,6 +267,9 @@ def analyze_feedback(text, normalize=True):
     review_reasons = []
     if quality:
         review_reasons.append(quality)
+    elif by_sarcasm:
+        if signal["probability"] < SARCASM_REVIEW_BELOW:
+            review_reasons.append("low_sarcasm_confidence")
     else:
         if sentiment_source == "rule":
             review_reasons.append("sentiment_set_by_rule")
@@ -232,13 +279,21 @@ def analyze_feedback(text, normalize=True):
             review_reasons.append("feedback_type_set_by_rule")
         elif type_conf < TYPE_THRESHOLD:
             review_reasons.append("low_feedback_type_confidence")
+        if sarcasm_label == "uncertain":
+            review_reasons.append("possible_sarcasm")
 
     return {
         "original_text": original_text,
         "normalized_text": text,
         "cleaned_text": cleaned,
         "sentiment": sentiment,
-        "sarcasm_detected": flags['sarcasm'],
+        "sarcasm_detected": sarcasm_label == "yes",
+        # "yes", "no" or "uncertain"; the probability is the model's calibrated
+        # estimate, and null when the model did not run.
+        "sarcasm": sarcasm_label,
+        "sarcasm_probability": None if signal is None else round(signal["probability"], 3),
+        # What the words say on their face, before sarcasm is taken into account.
+        "literal_sentiment": literal_sentiment,
         "resolution_detected": flags['resolution'],
         "negated_positive_detected": flags['negated_positive'],
         "wrong_item_detected": flags['wrong_item'],

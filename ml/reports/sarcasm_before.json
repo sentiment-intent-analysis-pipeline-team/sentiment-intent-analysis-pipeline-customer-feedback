@@ -1,0 +1,1022 @@
+{
+ "sarcasm_test_sha256": "a92e87cc324b7c9fc3af0f30cadcae7a3dda05e31d3b4758c2f3fd330aea9183",
+ "authored_test": {
+  "sarcasm": {
+   "n": 111,
+   "tp": 6,
+   "fp": 0,
+   "fn": 45,
+   "tn": 60,
+   "precision": 1.0,
+   "recall": 0.118,
+   "f1": 0.211,
+   "accuracy": 0.595
+  },
+  "marked_uncertain": 0,
+  "ambiguous_items": 6,
+  "ambiguous_not_asserted": 6,
+  "sentiment_accuracy": {
+   "all": 0.568,
+   "sarcastic": 0.294,
+   "literal": 0.8
+  },
+  "intent_accuracy": {
+   "all": 0.658,
+   "sarcastic": 0.451,
+   "literal": 0.833
+  },
+  "categories": {
+   "emoji": {
+    "n": 4,
+    "sarcasm_correct": 1,
+    "sentiment_correct": 1,
+    "intent_correct": 1
+   },
+   "exaggeration": {
+    "n": 3,
+    "sarcasm_correct": 0,
+    "sentiment_correct": 1,
+    "intent_correct": 3
+   },
+   "genuine_negative": {
+    "n": 11,
+    "sarcasm_correct": 11,
+    "sentiment_correct": 11,
+    "intent_correct": 11
+   },
+   "genuine_negative_emoji": {
+    "n": 1,
+    "sarcasm_correct": 1,
+    "sentiment_correct": 1,
+    "intent_correct": 1
+   },
+   "genuine_negative_multi": {
+    "n": 1,
+    "sarcasm_correct": 1,
+    "sentiment_correct": 1,
+    "intent_correct": 1
+   },
+   "genuine_negative_slang": {
+    "n": 1,
+    "sarcasm_correct": 1,
+    "sentiment_correct": 1,
+    "intent_correct": 1
+   },
+   "genuine_negative_strong": {
+    "n": 2,
+    "sarcasm_correct": 2,
+    "sentiment_correct": 2,
+    "intent_correct": 2
+   },
+   "genuine_positive_emoji": {
+    "n": 2,
+    "sarcasm_correct": 2,
+    "sentiment_correct": 2,
+    "intent_correct": 2
+   },
+   "genuine_positive_exclaimed": {
+    "n": 10,
+    "sarcasm_correct": 10,
+    "sentiment_correct": 9,
+    "intent_correct": 9
+   },
+   "genuine_positive_multi": {
+    "n": 1,
+    "sarcasm_correct": 1,
+    "sentiment_correct": 1,
+    "intent_correct": 1
+   },
+   "genuine_positive_negative_words": {
+    "n": 7,
+    "sarcasm_correct": 7,
+    "sentiment_correct": 1,
+    "intent_correct": 2
+   },
+   "genuine_positive_plain": {
+    "n": 3,
+    "sarcasm_correct": 3,
+    "sentiment_correct": 3,
+    "intent_correct": 3
+   },
+   "genuine_positive_slang": {
+    "n": 2,
+    "sarcasm_correct": 2,
+    "sentiment_correct": 2,
+    "intent_correct": 2
+   },
+   "implied_question": {
+    "n": 2,
+    "sarcasm_correct": 2,
+    "sentiment_correct": 1,
+    "intent_correct": 1
+   },
+   "indirect": {
+    "n": 6,
+    "sarcasm_correct": 0,
+    "sentiment_correct": 2,
+    "intent_correct": 4
+   },
+   "indirect_suggestion": {
+    "n": 1,
+    "sarcasm_correct": 1,
+    "sentiment_correct": 1,
+    "intent_correct": 1
+   },
+   "literal_query": {
+    "n": 4,
+    "sarcasm_correct": 4,
+    "sentiment_correct": 4,
+    "intent_correct": 4
+   },
+   "literal_suggestion": {
+    "n": 3,
+    "sarcasm_correct": 3,
+    "sentiment_correct": 3,
+    "intent_correct": 3
+   },
+   "mixed_not_sarcastic": {
+    "n": 6,
+    "sarcasm_correct": 6,
+    "sentiment_correct": 3,
+    "intent_correct": 3
+   },
+   "multi_sentence": {
+    "n": 2,
+    "sarcasm_correct": 0,
+    "sentiment_correct": 1,
+    "intent_correct": 1
+   },
+   "opinion_with_request": {
+    "n": 1,
+    "sarcasm_correct": 1,
+    "sentiment_correct": 1,
+    "intent_correct": 1
+   },
+   "polite_complaint": {
+    "n": 2,
+    "sarcasm_correct": 2,
+    "sentiment_correct": 1,
+    "intent_correct": 2
+   },
+   "sarcastic_positive_intent": {
+    "n": 4,
+    "sarcasm_correct": 0,
+    "sentiment_correct": 2,
+    "intent_correct": 2
+   },
+   "sarcastic_praise_words": {
+    "n": 25,
+    "sarcasm_correct": 5,
+    "sentiment_correct": 7,
+    "intent_correct": 8
+   },
+   "sarcastic_suggestion": {
+    "n": 4,
+    "sarcasm_correct": 0,
+    "sentiment_correct": 0,
+    "intent_correct": 3
+   },
+   "slang": {
+    "n": 3,
+    "sarcasm_correct": 0,
+    "sentiment_correct": 1,
+    "intent_correct": 1
+   }
+  },
+  "errors": [
+   {
+    "text": "Brilliant! Another update that made the application worse.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "mixed"
+    ]
+   },
+   {
+    "text": "Your customer support is truly outstanding. Nobody has replied in a week.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "mixed"
+    ]
+   },
+   {
+    "text": "Fantastic product. It stopped working after one day.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "mixed"
+    ]
+   },
+   {
+    "text": "I couldn't be happier with this terrible service.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "negative",
+     "complaint"
+    ]
+   },
+   {
+    "text": "Superb packaging, the glass arrived in forty pieces.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "Thank you so much for charging me twice, really generous of me.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "Love how the battery lasts a whole twenty minutes.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "Five stars for sending me a left shoe and another left shoe.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "praise"
+    ]
+   },
+   {
+    "text": "Amazing quality, the stitching came apart before I even tried it on.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "Excellent work, the refund I asked for in March is still \"processing\".",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "What a treat to be put on hold for the fourth time today.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "Genius design: the charger only works if you hold it at an angle.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "complaint"
+    ]
+   },
+   {
+    "text": "I'm so impressed that the tracking page has said \"out for delivery\" since last Tuesday.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "Congratulations, you managed to deliver my parcel to a completely different city.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "The new login screen is perfect if you never want anyone to log in.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "Really appreciate the surprise fee at checkout, I was worried I had too much money.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "Lovely, the blender is also a smoke machine.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "Best support ever. The bot told me to restart my phone nine times.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "Nothing says premium like a scratched screen straight out of the box.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "negative",
+     "complaint"
+    ]
+   },
+   {
+    "text": "Top marks for consistency, it fails every single time.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "praise"
+    ]
+   },
+   {
+    "text": "I didn't realise \"express delivery\" meant sometime this season.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "negative",
+     "complaint"
+    ]
+   },
+   {
+    "text": "Apparently my money is welcome but my emails are not.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "mixed"
+    ]
+   },
+   {
+    "text": "At this rate my grandchildren will receive the parcel.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "complaint"
+    ]
+   },
+   {
+    "text": "Who needs a working app anyway, I enjoy staring at the loading wheel.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "I guess waterproof means waterproof until it meets water.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "complaint"
+    ]
+   },
+   {
+    "text": "Sure, take another week, it's not like I paid for it or anything.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "negative",
+     "complaint"
+    ]
+   },
+   {
+    "text": "I've aged three years waiting for your chat agent to type hello.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "complaint"
+    ]
+   },
+   {
+    "text": "Only had to call eleven times, practically a record for efficiency.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "negative",
+     "complaint"
+    ]
+   },
+   {
+    "text": "The zip lasted an incredible six seconds. Engineering marvel.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "complaint"
+    ]
+   },
+   {
+    "text": "Another delay, just what I wanted 🙃",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "query"
+    ]
+   },
+   {
+    "text": "Love paying for features that don't exist 😍",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "So fun when the payment goes through but the order doesn't 🙂",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "mixed"
+    ]
+   },
+   {
+    "text": "yeah the app freezing every 2 secs is totally a vibe",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "not the third wrong size in a row, iconic fr",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "negative",
+     "complaint"
+    ]
+   },
+   {
+    "text": "ok bestie love that u ghosted my refund request",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "I ordered a laptop stand. I received a single plastic leg. Truly a bargain.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "negative",
+     "complaint"
+    ]
+   },
+   {
+    "text": "The agent was ever so helpful. She read my own complaint back to me and closed the ticket.",
+    "truth": [
+     "yes",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "mixed"
+    ]
+   },
+   {
+    "text": "Maybe next time try putting the item in the box, just a thought.",
+    "truth": [
+     "yes",
+     "negative",
+     "suggestion"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "suggestion"
+    ]
+   },
+   {
+    "text": "Here's a wild idea: answer your phone.",
+    "truth": [
+     "yes",
+     "negative",
+     "suggestion"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "complaint"
+    ]
+   },
+   {
+    "text": "You could try testing an update before releasing it, but where's the fun in that?",
+    "truth": [
+     "yes",
+     "negative",
+     "suggestion"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "suggestion"
+    ]
+   },
+   {
+    "text": "Perhaps the delivery driver would benefit from a map.",
+    "truth": [
+     "yes",
+     "negative",
+     "suggestion"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "suggestion"
+    ]
+   },
+   {
+    "text": "Oh no, my order arrived two days early, how will I ever cope.",
+    "truth": [
+     "yes",
+     "positive",
+     "praise"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "Terrible news, this phone is so good I have no reason to upgrade for years.",
+    "truth": [
+     "yes",
+     "positive",
+     "praise"
+    ],
+    "predicted": [
+     "no",
+     "negative",
+     "complaint"
+    ]
+   },
+   {
+    "text": "I hate you for making a dessert this good, there goes my diet.",
+    "truth": [
+     "yes",
+     "positive",
+     "praise"
+    ],
+    "predicted": [
+     "no",
+     "negative",
+     "query"
+    ]
+   },
+   {
+    "text": "Annoyingly, your support fixed it in two minutes and left me nothing to complain about.",
+    "truth": [
+     "yes",
+     "positive",
+     "praise"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "Your customer support is truly outstanding. They replied within ten minutes.",
+    "truth": [
+     "no",
+     "positive",
+     "praise"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "mixed"
+    ]
+   },
+   {
+    "text": "I was worried it would break, but it has survived two drops without a scratch.",
+    "truth": [
+     "no",
+     "positive",
+     "praise"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "praise"
+    ]
+   },
+   {
+    "text": "Never had a problem with delivery from this shop.",
+    "truth": [
+     "no",
+     "positive",
+     "praise"
+    ],
+    "predicted": [
+     "no",
+     "negative",
+     "complaint"
+    ]
+   },
+   {
+    "text": "This killer deal saved me so much money.",
+    "truth": [
+     "no",
+     "positive",
+     "praise"
+    ],
+    "predicted": [
+     "no",
+     "negative",
+     "complaint"
+    ]
+   },
+   {
+    "text": "The noise cancelling is insane, I can't hear a thing.",
+    "truth": [
+     "no",
+     "positive",
+     "praise"
+    ],
+    "predicted": [
+     "no",
+     "negative",
+     "complaint"
+    ]
+   },
+   {
+    "text": "My old one kept crashing; this one has not crashed once.",
+    "truth": [
+     "no",
+     "positive",
+     "praise"
+    ],
+    "predicted": [
+     "no",
+     "negative",
+     "complaint"
+    ]
+   },
+   {
+    "text": "Not bad at all, I'm pleasantly surprised.",
+    "truth": [
+     "no",
+     "positive",
+     "praise"
+    ],
+    "predicted": [
+     "no",
+     "negative",
+     "complaint"
+    ]
+   },
+   {
+    "text": "I'd hoped for a bit more, to be honest. The sound is quite muffled.",
+    "truth": [
+     "no",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "complaint"
+    ]
+   },
+   {
+    "text": "Does anyone actually read these support tickets?",
+    "truth": [
+     "no",
+     "negative",
+     "complaint"
+    ],
+    "predicted": [
+     "no",
+     "neutral",
+     "query"
+    ]
+   },
+   {
+    "text": "Great camera, but the battery drains far too quickly.",
+    "truth": [
+     "no",
+     "neutral",
+     "mixed"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "I love the design. The buttons feel cheap though.",
+    "truth": [
+     "no",
+     "neutral",
+     "mixed"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   },
+   {
+    "text": "Setup was easy but the instructions were wrong in two places.",
+    "truth": [
+     "no",
+     "neutral",
+     "mixed"
+    ],
+    "predicted": [
+     "no",
+     "positive",
+     "praise"
+    ]
+   }
+  ]
+ },
+ "isarcasm_test": {
+  "sarcasm": {
+   "n": 1400,
+   "tp": 12,
+   "fp": 5,
+   "fn": 188,
+   "tn": 1195,
+   "precision": 0.706,
+   "recall": 0.06,
+   "f1": 0.111,
+   "accuracy": 0.862
+  }
+ },
+ "challenge_set": {
+  "sentiment_accuracy": 0.829,
+  "sentiment_n": 111,
+  "intent_accuracy": 0.85,
+  "intent_n": 107,
+  "categories": {
+   "complaint": {
+    "n": 5,
+    "sentiment_correct": 4,
+    "intent_correct": 4
+   },
+   "context": {
+    "n": 8,
+    "sentiment_correct": 5,
+    "intent_correct": 5
+   },
+   "ecommerce": {
+    "n": 10,
+    "sentiment_correct": 10,
+    "intent_correct": 10
+   },
+   "genz": {
+    "n": 10,
+    "sentiment_correct": 10,
+    "intent_correct": 10
+   },
+   "mixed": {
+    "n": 16,
+    "sentiment_correct": 14,
+    "intent_correct": 14
+   },
+   "mixed_dominant": {
+    "n": 5,
+    "sentiment_correct": 3,
+    "intent_correct": 3
+   },
+   "negation": {
+    "n": 14,
+    "sentiment_correct": 10,
+    "intent_correct": 12
+   },
+   "neutral_fact": {
+    "n": 4,
+    "sentiment_correct": 3,
+    "intent_correct": 0
+   },
+   "praise": {
+    "n": 5,
+    "sentiment_correct": 5,
+    "intent_correct": 5
+   },
+   "query": {
+    "n": 10,
+    "sentiment_correct": 10,
+    "intent_correct": 10
+   },
+   "query_complaint": {
+    "n": 4,
+    "sentiment_correct": 4,
+    "intent_correct": 4
+   },
+   "sarcasm": {
+    "n": 8,
+    "sentiment_correct": 3,
+    "intent_correct": 3
+   },
+   "suggestion": {
+    "n": 8,
+    "sentiment_correct": 8,
+    "intent_correct": 8
+   },
+   "suggestion_mix": {
+    "n": 4,
+    "sentiment_correct": 3,
+    "intent_correct": 3
+   }
+  }
+ },
+ "seconds": 71.3
+}

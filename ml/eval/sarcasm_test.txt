@@ -1,0 +1,122 @@
+# FeedbackPulse sarcasm test set. Written 10 December 2026, before any sarcasm
+# model was built, and frozen by checksum. Never train or tune on this file.
+# Authored for this project (not collected from users).
+# Format: sarcasm|sentiment|intent|category|text
+# sarcasm: yes, no, or unclear (unclear items are excluded from precision/recall)
+yes|negative|complaint|sarcastic_praise_words|Wow, what an amazing delivery service! Only three days late.
+yes|negative|complaint|sarcastic_praise_words|Great job breaking my new phone.
+yes|negative|complaint|sarcastic_praise_words|I absolutely love waiting for hours to get a response.
+yes|negative|complaint|sarcastic_praise_words|Brilliant! Another update that made the application worse.
+yes|negative|complaint|sarcastic_praise_words|Your customer support is truly outstanding. Nobody has replied in a week.
+yes|negative|complaint|sarcastic_praise_words|Fantastic product. It stopped working after one day.
+yes|negative|complaint|sarcastic_praise_words|I couldn't be happier with this terrible service.
+yes|negative|complaint|sarcastic_praise_words|Wonderful! Your app crashes every time I open it.
+yes|negative|complaint|sarcastic_praise_words|Superb packaging, the glass arrived in forty pieces.
+yes|negative|complaint|sarcastic_praise_words|Thank you so much for charging me twice, really generous of me.
+yes|negative|complaint|sarcastic_praise_words|Love how the battery lasts a whole twenty minutes.
+yes|negative|complaint|sarcastic_praise_words|Five stars for sending me a left shoe and another left shoe.
+yes|negative|complaint|sarcastic_praise_words|Amazing quality, the stitching came apart before I even tried it on.
+yes|negative|complaint|sarcastic_praise_words|So nice of you to cancel my order without telling me.
+yes|negative|complaint|sarcastic_praise_words|Excellent work, the refund I asked for in March is still "processing".
+yes|negative|complaint|sarcastic_praise_words|What a treat to be put on hold for the fourth time today.
+yes|negative|complaint|sarcastic_praise_words|Genius design: the charger only works if you hold it at an angle.
+yes|negative|complaint|sarcastic_praise_words|I'm so impressed that the tracking page has said "out for delivery" since last Tuesday.
+yes|negative|complaint|sarcastic_praise_words|Congratulations, you managed to deliver my parcel to a completely different city.
+yes|negative|complaint|sarcastic_praise_words|The new login screen is perfect if you never want anyone to log in.
+yes|negative|complaint|sarcastic_praise_words|Really appreciate the surprise fee at checkout, I was worried I had too much money.
+yes|negative|complaint|sarcastic_praise_words|Lovely, the blender is also a smoke machine.
+yes|negative|complaint|sarcastic_praise_words|Best support ever. The bot told me to restart my phone nine times.
+yes|negative|complaint|sarcastic_praise_words|Nothing says premium like a scratched screen straight out of the box.
+yes|negative|complaint|sarcastic_praise_words|Top marks for consistency, it fails every single time.
+yes|negative|complaint|indirect|I didn't realise "express delivery" meant sometime this season.
+yes|negative|complaint|indirect|Apparently my money is welcome but my emails are not.
+yes|negative|complaint|indirect|At this rate my grandchildren will receive the parcel.
+yes|negative|complaint|indirect|Who needs a working app anyway, I enjoy staring at the loading wheel.
+yes|negative|complaint|indirect|I guess waterproof means waterproof until it meets water.
+yes|negative|complaint|indirect|Sure, take another week, it's not like I paid for it or anything.
+yes|negative|complaint|exaggeration|I've aged three years waiting for your chat agent to type hello.
+yes|negative|complaint|exaggeration|Only had to call eleven times, practically a record for efficiency.
+yes|negative|complaint|exaggeration|The zip lasted an incredible six seconds. Engineering marvel.
+yes|negative|complaint|emoji|Another delay, just what I wanted 🙃
+yes|negative|complaint|emoji|Great, my order is lost again 👏👏
+yes|negative|complaint|emoji|Love paying for features that don't exist 😍
+yes|negative|complaint|emoji|So fun when the payment goes through but the order doesn't 🙂
+yes|negative|complaint|slang|yeah the app freezing every 2 secs is totally a vibe
+yes|negative|complaint|slang|not the third wrong size in a row, iconic fr
+yes|negative|complaint|slang|ok bestie love that u ghosted my refund request
+yes|negative|complaint|multi_sentence|I ordered a laptop stand. I received a single plastic leg. Truly a bargain.
+yes|negative|complaint|multi_sentence|The agent was ever so helpful. She read my own complaint back to me and closed the ticket.
+yes|negative|suggestion|sarcastic_suggestion|Maybe next time try putting the item in the box, just a thought.
+yes|negative|suggestion|sarcastic_suggestion|Here's a wild idea: answer your phone.
+yes|negative|suggestion|sarcastic_suggestion|You could try testing an update before releasing it, but where's the fun in that?
+yes|negative|suggestion|sarcastic_suggestion|Perhaps the delivery driver would benefit from a map.
+yes|positive|praise|sarcastic_positive_intent|Oh no, my order arrived two days early, how will I ever cope.
+yes|positive|praise|sarcastic_positive_intent|Terrible news, this phone is so good I have no reason to upgrade for years.
+yes|positive|praise|sarcastic_positive_intent|I hate you for making a dessert this good, there goes my diet.
+yes|positive|praise|sarcastic_positive_intent|Annoyingly, your support fixed it in two minutes and left me nothing to complain about.
+no|positive|praise|genuine_positive_exclaimed|Wow, what an amazing delivery service! It arrived a day early.
+no|positive|praise|genuine_positive_exclaimed|Great job fixing my phone, it works like new.
+no|positive|praise|genuine_positive_exclaimed|I absolutely love how quickly you respond.
+no|positive|praise|genuine_positive_exclaimed|Brilliant! The latest update made the app so much faster.
+no|positive|praise|genuine_positive_exclaimed|Your customer support is truly outstanding. They replied within ten minutes.
+no|positive|praise|genuine_positive_exclaimed|Fantastic product. Still working perfectly after a year of daily use.
+no|positive|praise|genuine_positive_exclaimed|I couldn't be happier with this service.
+no|positive|praise|genuine_positive_exclaimed|Wonderful! The app opens instantly every time.
+no|positive|praise|genuine_positive_exclaimed|Oh wow, I did not expect it to look this good, thank you!!
+no|positive|praise|genuine_positive_exclaimed|Five stars, honestly the best purchase I've made all year.
+no|positive|praise|genuine_positive_negative_words|No complaints at all, everything was spot on.
+no|positive|praise|genuine_positive_negative_words|I was worried it would break, but it has survived two drops without a scratch.
+no|positive|praise|genuine_positive_negative_words|Never had a problem with delivery from this shop.
+no|positive|praise|genuine_positive_negative_words|This killer deal saved me so much money.
+no|positive|praise|genuine_positive_negative_words|The noise cancelling is insane, I can't hear a thing.
+no|positive|praise|genuine_positive_negative_words|My old one kept crashing; this one has not crashed once.
+no|positive|praise|genuine_positive_negative_words|Not bad at all, I'm pleasantly surprised.
+no|positive|praise|genuine_positive_slang|this hoodie is fire, no cap
+no|positive|praise|genuine_positive_slang|ngl the food slapped, def ordering again
+no|positive|praise|genuine_positive_emoji|Arrived early and works great 😍
+no|positive|praise|genuine_positive_emoji|Thank you for the quick help 🙏
+no|positive|praise|genuine_positive_plain|The staff were patient and explained everything clearly.
+no|positive|praise|genuine_positive_plain|Good value for the price and easy to set up.
+no|positive|praise|genuine_positive_plain|I love the colour, it matches my room perfectly.
+no|positive|praise|genuine_positive_multi|I ordered on Monday. It came on Wednesday. Very happy with it.
+no|negative|complaint|genuine_negative|The delivery was three days late.
+no|negative|complaint|genuine_negative|My new phone arrived broken.
+no|negative|complaint|genuine_negative|I have been waiting for hours and nobody has responded.
+no|negative|complaint|genuine_negative|The update made the application worse.
+no|negative|complaint|genuine_negative|Customer support has not replied in a week and I am frustrated.
+no|negative|complaint|genuine_negative|The product stopped working after one day.
+no|negative|complaint|genuine_negative|This is terrible service.
+no|negative|complaint|genuine_negative|The app crashes every time I open it.
+no|negative|complaint|genuine_negative|I was charged twice and I want my money back.
+no|negative|complaint|genuine_negative|Very disappointed with the quality, the fabric is thin.
+no|negative|complaint|genuine_negative|Worst experience I have had with an online store.
+no|negative|complaint|genuine_negative_strong|Absolutely disgusting, the food was cold and stale.
+no|negative|complaint|genuine_negative_strong|I am so angry, you lost my order and blamed me for it.
+no|negative|complaint|genuine_negative_emoji|The screen cracked on day one 😡
+no|negative|complaint|genuine_negative_slang|the fit is mid and the delivery took forever smh
+no|negative|complaint|polite_complaint|I'm sorry to bother you, but the item I received doesn't seem to match the description.
+no|negative|complaint|polite_complaint|I'd hoped for a bit more, to be honest. The sound is quite muffled.
+no|negative|complaint|implied_question|Is there any reason my refund still hasn't arrived after three weeks?
+no|negative|complaint|implied_question|Does anyone actually read these support tickets?
+no|negative|complaint|genuine_negative_multi|The box was open. Two parts were missing. I had to buy them myself.
+no|neutral|mixed|mixed_not_sarcastic|The delivery was terrible, but the product itself is fantastic. Could you improve the packaging?
+no|neutral|mixed|mixed_not_sarcastic|Great camera, but the battery drains far too quickly.
+no|neutral|mixed|mixed_not_sarcastic|The staff were lovely, although we waited an hour for our table.
+no|neutral|mixed|mixed_not_sarcastic|I love the design. The buttons feel cheap though.
+no|neutral|mixed|mixed_not_sarcastic|Delivery was quick. Sadly one mug was chipped.
+no|neutral|mixed|mixed_not_sarcastic|Setup was easy but the instructions were wrong in two places.
+no|positive|praise|opinion_with_request|Great product, but please improve the delivery.
+no|neutral|suggestion|literal_suggestion|It would be great if you added a dark mode.
+no|neutral|suggestion|literal_suggestion|Please offer cash on delivery as an option.
+no|neutral|suggestion|literal_suggestion|You should let people edit an order for an hour after placing it.
+no|neutral|suggestion|indirect_suggestion|I keep wishing there was a way to save my address.
+no|neutral|query|literal_query|How do I change the delivery address on my order?
+no|neutral|query|literal_query|Do you ship to Mysore?
+no|neutral|query|literal_query|What time does your support team start in the morning?
+no|neutral|query|literal_query|Can I pay with UPI?
+unclear|neutral|query|ambiguous|Oh, great.
+unclear|neutral|query|ambiguous|Well that was something.
+unclear|neutral|query|ambiguous|Nice one.
+unclear|neutral|query|ambiguous|Sure.
+unclear|neutral|query|ambiguous|Interesting choice of packaging.
+unclear|neutral|query|ambiguous|Just wow.
