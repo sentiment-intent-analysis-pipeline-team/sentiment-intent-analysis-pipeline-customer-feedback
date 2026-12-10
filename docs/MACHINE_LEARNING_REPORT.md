@@ -211,13 +211,114 @@ These errors were **not** used to tune the system.
 
 ## 11. Limitations and next steps
 
-- English only. Sarcasm is not solved.
+- English only. Sarcasm detection catches about half of sarcastic sentences and sometimes mistakes enthusiastic praise for sarcasm (section 12).
 - Sentiment training data is mostly tweets, not customer feedback.
 - Feedback-type data is small and partly synthetic.
 - Aspect detection uses keyword lists.
 - Needed next: an independently labelled set of real customer feedback (two annotators, agreement reported); then compare a small transformer (for example DistilBERT) on better hosting.
 
-## 12. Reproduce
+## 12. Sarcasm detection (model version with `models/sarcasm`)
+
+### 12.1 Why the earlier system failed
+
+Sentiment and intent come from bag-of-words models, which follow the positive words in "Great job breaking my new phone". The only sarcasm handling was a keyword rule, and splitting a message into sentences made things worse: "Fantastic product. It stopped working after one day." became one praise and one complaint, reported as neutral/mixed. On the test set below the old system caught 6 of 51 sarcastic sentences.
+
+### 12.2 Approach
+
+A small transformer reads the whole original message (emojis and punctuation included) and outputs three probabilities: **literal**, **sarcastic criticism** and **sarcastic compliment**. The result is reported as `sarcasm` = `yes`, `no` or `uncertain`, with the probability.
+
+- `yes`: sentiment and intent are replaced by the sarcastic reading (criticism: negative, complaint or suggestion; compliment: positive, praise). The literal sentiment is kept in `literal_sentiment`.
+- `uncertain`: the literal labels are kept and the message is flagged for human review.
+- Existing response fields are unchanged; if the model files are missing the pipeline behaves as before.
+
+### 12.3 Data and licences
+
+| Source | Use | Licence |
+|---|---|---|
+| iSarcasmEval, SemEval-2022 Task 6, English (labels given by the tweets' authors) | training and validation; its official test split (1,400 tweets) held out | MIT |
+| Customer-feedback sentences composed by `ml/sarcasm_data.py`, each sarcastic frame paired with a sincere twin | training and validation | written for this project |
+| `ml/eval/sarcasm_dev.txt` (50 sentences) | model and threshold selection | written for this project |
+| `ml/eval/sarcasm_test.txt` (117 sentences: 51 sarcastic, 60 literal, 6 ambiguous) | final test only, frozen by SHA-256 before any model was built | written for this project |
+
+6,098 training examples. Anything matching a test or development sentence is removed from training. **The two hand-written sets were written by the AI assistant, not by independent annotators.**
+
+Not used because the licence does not permit it or is not stated: SemEval-2018 Task 3 (non-commercial, academic only), the news-headline sarcasm dataset, and several ready-made irony models on Hugging Face.
+
+### 12.4 Model selection (validation data only)
+
+| Candidate | Size on the server | Hand-written validation F1 | Tweet validation F1 |
+|---|---|---|---|
+| TF-IDF + logistic regression | very small | 0.53 | 0.25 |
+| ELECTRA-small, full precision | 54 MB | 0.76 | 0.43 |
+| **ELECTRA-small, 8-bit ONNX (chosen)** | **14 MB** | **0.73** | **0.38** |
+| all-MiniLM-L6-v2, full precision | 90 MB | 0.81 | 0.32 |
+| all-MiniLM-L6-v2, 8-bit ONNX | 23 MB | 0.50 | 0.13 |
+
+Both base models are Apache-2.0. MiniLM scored slightly higher before compression but lost most of its accuracy when quantised, so ELECTRA was chosen. Training: 4 epochs, 64 tokens, batch 32, learning rate 5e-5, square-root class weights; best epoch kept. Probabilities are calibrated by temperature scaling.
+
+### 12.5 Results
+
+Test set (111 sentences with a clear answer):
+
+| | Old system | New system |
+|---|---|---|
+| Precision | 1.00 | 0.83 |
+| Recall | 0.12 | **0.47** |
+| F1 | 0.21 | **0.60** |
+| Marked uncertain | 0 | 11 |
+
+Confusion matrices (rows: truth, columns: predicted "yes"):
+
+| Old | yes | not yes | | New | yes | not yes |
+|---|---|---|---|---|---|---|
+| sarcastic | 6 | 45 | | sarcastic | 24 | 27 |
+| literal | 0 | 60 | | literal | 5 | 55 |
+
+None of the 6 deliberately ambiguous sentences was asserted to be sarcastic.
+
+Effect on the main labels (same test set):
+
+| Accuracy | Sentiment old | Sentiment new | Intent old | Intent new |
+|---|---|---|---|---|
+| All | 0.57 | **0.65** | 0.66 | **0.72** |
+| Sarcastic sentences | 0.29 | **0.55** | 0.45 | **0.67** |
+| Literal sentences | **0.80** | 0.73 | **0.83** | 0.77 |
+
+On the earlier general challenge set (111 sentences): sentiment 0.829 to 0.820, intent 0.850 to 0.850.
+
+On the 1,400 iSarcasmEval test tweets: F1 0.11 to 0.29, but precision fell from 0.71 to 0.27 (168 false alarms). Author-declared sarcasm in tweets often cannot be told from the text alone, and this model is meant for customer feedback; it should not be used as a general tweet sarcasm detector.
+
+**Disclosure.** The test set was first run with a "yes" threshold of 0.61 (F1 0.63; literal sentiment 0.72; 216 tweet false alarms; `ml/reports/sarcasm_after_threshold061.json`). Because accuracy on genuine messages had dropped, a rule was added that at most 3% of 383 sincere customer messages (not part of any sarcasm set) may be re-read as sarcasm, which moved the threshold to 0.69. The rule uses no test data, but the decision to add it followed that first run, so the final figures are not a fully blind test.
+
+### 12.6 Error analysis
+
+Caught most often: praise words followed by a bad event ("Wonderful! Your app crashes every time I open it.").
+
+Missed:
+- no obviously positive word, or world knowledge needed: "At this rate my grandchildren will receive the parcel."
+- the praise and the contradiction in separate sentences: "Your customer support is truly outstanding. Nobody has replied in a week."
+- sarcastic compliments: "I hate you for making a dessert this good." (only 72 training examples of this kind)
+
+False alarms: enthusiastic sincere praise, for example "Fantastic product. Still working perfectly after a year of daily use." and "Oh wow, I did not expect it to look this good, thank you!!". This is the main cost of the feature.
+
+This is not comparable to the language understanding of a large language model.
+
+### 12.7 Runtime
+
+ONNX Runtime and the `tokenizers` library on one CPU thread; PyTorch is used only for training. API memory went from about 346 MB to 410 MB (limit 512 MB) and stayed flat over 500 further rows. Median response on the development PC: 32 ms per message; 500 rows in 14 s.
+
+### 12.8 Reproduce
+
+```bash
+# training environment: torch, transformers, onnx, onnxruntime, scikit-learn
+python ml/train_sarcasm.py google/electra-small-discriminator RUN_DIR 4
+python ml/export_sarcasm.py RUN_DIR
+python ml/evaluate_sarcasm.py ml/reports/sarcasm_after.json
+```
+
+The iSarcasmEval files are not in this repository; download them from github.com/iabufarha/iSarcasmEval and point `SARCASM_DATA` at them.
+
+## 13. Reproduce the sentiment, intent and topic models
 
 ```bash
 pip install -r requirements-dev.txt
