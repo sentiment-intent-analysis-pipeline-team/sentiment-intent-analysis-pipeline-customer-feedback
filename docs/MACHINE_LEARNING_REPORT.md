@@ -48,7 +48,7 @@ Feedback-type classes: complaint 216, praise 189, query 148, suggestion 150.
 1. `normalize.py` (existing): slang, emoji and spelling normalisation.
 2. `textprep.clean_for_sentiment`: lower-cases, removes links and handles, expands "n't" to "not", **keeps negation words, "!" and "?"**.
 3. `textprep.light_clean`: for feedback type and topic; keeps stopwords and question marks.
-4. `textprep.input_quality`: marks empty text, mostly non-English letters, or gibberish. Such input is returned as neutral with 0 confidence and flagged.
+4. `textprep.input_quality`: marks empty text, non-English text (non-Latin letters, or several common words of another language and no English ones), gibberish, and filler such as "ok" or "hmm". Such input is returned as neutral with 0 confidence and flagged. This check was added after the evaluation; re-running the evaluation gave identical metrics.
 
 ## 5. Models
 
