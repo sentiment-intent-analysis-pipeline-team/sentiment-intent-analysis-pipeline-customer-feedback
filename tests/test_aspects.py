@@ -96,3 +96,8 @@ def test_input_quality():
     assert input_quality("这个产品很好") == "unsupported_language"
     assert input_quality("12345 !!!") == "empty"
     assert input_quality("The strengths of this product") is None
+    assert input_quality("Ce produit est très mauvais et je suis déçu") == "unsupported_language"
+    assert input_quality("El producto es muy malo pero gracias") == "unsupported_language"
+    assert input_quality("ok") == input_quality("hmm ok") == "too_little_text"
+    for usable in ["ok but the app crashes", "no refund yet", "very good", "ok 👍", "The café was great"]:
+        assert input_quality(usable) is None, usable

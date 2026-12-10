@@ -50,9 +50,33 @@ def duplicate_key(text):
 _LETTER = re.compile(r"[^\W\d_]", re.UNICODE)
 
 
+# Messages made only of these say nothing about an opinion or a need.
+_FILLER = frozenset(
+    "ok okay okk k kk hmm hm mm uh um idk yes no yeah yep nah hi hello hey test testing na nil none".split())
+
+# Common words of other Latin-script languages, chosen not to collide with English.
+_FOREIGN = frozenset("""
+    est très et je suis le les une des ce pas avec mais c'est
+    muy pero el los una está esto gracias porque
+    und ist nicht sehr das ich aber ein eine
+    não muito obrigado uma isso
+    molto sono questo però della
+    hai nahi bahut accha acha kya mera bhi
+""".split())
+
+_ENGLISH = frozenset(
+    "the is are was were and but it this that my i you to of for with not very have has be on".split())
+
+
+def _looks_foreign(text):
+    """True when the text uses several non-English function words and no English ones."""
+    words = re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?", text.lower())
+    return not _ENGLISH.intersection(words) and len(_FOREIGN.intersection(words)) >= 2
+
+
 def input_quality(text):
     """Returns None for usable text, otherwise the reason it cannot be analysed
-    reliably: 'empty', 'unsupported_language' or 'gibberish'."""
+    reliably: 'empty', 'unsupported_language', 'gibberish' or 'too_little_text'."""
     t = str(text).strip()
     letters = _LETTER.findall(t)
     if not letters:
@@ -60,9 +84,13 @@ def input_quality(text):
         return "empty"
     if sum(ch.isascii() for ch in letters) / len(letters) < 0.6:
         return "unsupported_language"
+    if _looks_foreign(t):
+        return "unsupported_language"
     words = re.findall(r"[a-z]+", t.lower())
     if words and all(_looks_random(w) for w in words):
         return "gibberish"
+    if words and all(w in _FILLER for w in words) and all(ch.isascii() for ch in t):
+        return "too_little_text"
     return None
 
 
